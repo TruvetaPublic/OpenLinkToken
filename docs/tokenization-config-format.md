@@ -117,6 +117,8 @@ Accepted values for the field `type`. Each type applies its own normalization an
 | ---------------------- | ------------------------------ |
 | `Age`                  | Age (numeric)                  |
 | `BirthDate`            | Date of birth                  |
+| `BirthDay`             | Day of month of birth (01-31)  |
+| `BirthMonth`           | Month of birth (01-12)         |
 | `BirthYear`            | Year of birth                  |
 | `Date`                 | Generic date                   |
 | `Decimal`              | Decimal number                 |

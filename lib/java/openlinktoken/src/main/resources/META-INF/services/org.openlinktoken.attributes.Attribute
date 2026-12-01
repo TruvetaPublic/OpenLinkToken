@@ -1,5 +1,7 @@
 org.openlinktoken.attributes.person.AgeAttribute
 org.openlinktoken.attributes.person.BirthDateAttribute
+org.openlinktoken.attributes.person.BirthDayAttribute
+org.openlinktoken.attributes.person.BirthMonthAttribute
 org.openlinktoken.attributes.person.BirthYearAttribute
 org.openlinktoken.attributes.person.CanadianPostalCodeAttribute
 org.openlinktoken.attributes.person.FirstNameAttribute

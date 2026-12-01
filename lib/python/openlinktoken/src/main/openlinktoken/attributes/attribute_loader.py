@@ -11,6 +11,8 @@ from openlinktoken.attributes.general.string_attribute import StringAttribute
 from openlinktoken.attributes.general.year_attribute import YearAttribute
 from openlinktoken.attributes.person.age_attribute import AgeAttribute
 from openlinktoken.attributes.person.birth_date_attribute import BirthDateAttribute
+from openlinktoken.attributes.person.birth_day_attribute import BirthDayAttribute
+from openlinktoken.attributes.person.birth_month_attribute import BirthMonthAttribute
 from openlinktoken.attributes.person.birth_year_attribute import BirthYearAttribute
 from openlinktoken.attributes.person.first_name_attribute import FirstNameAttribute
 from openlinktoken.attributes.person.last_name_attribute import LastNameAttribute
@@ -50,6 +52,8 @@ class AttributeLoader:
             BirthDateAttribute(),
             AgeAttribute(),
             BirthYearAttribute(),
+            BirthMonthAttribute(),
+            BirthDayAttribute(),
             SexAttribute(),
             SocialSecurityNumberAttribute(),
             PostalCodeAttribute(),
