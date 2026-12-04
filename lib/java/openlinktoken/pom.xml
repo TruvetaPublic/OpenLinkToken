@@ -7,13 +7,13 @@
     <parent>
         <groupId>org.openlinktoken</groupId>
         <artifactId>openlinktoken-parent</artifactId>
-        <version>2.2.1</version>
+        <version>2.3.0</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
 
     <artifactId>openlinktoken</artifactId>
     <packaging>jar</packaging>
-    <version>2.2.1</version>
+    <version>2.3.0</version>
 
     <name>openlinktoken</name>
     <description>Open Link Token Core Library - Privacy-preserving record linkage using cryptographically secure token generation</description>
@@ -72,6 +72,13 @@
         <dependency>
             <groupId>com.nimbusds</groupId>
             <artifactId>nimbus-jose-jwt</artifactId>
+        </dependency>
+
+        <!-- Bouncy Castle lightweight SHAKE/KMAC primitives -->
+        <dependency>
+            <groupId>org.bouncycastle</groupId>
+            <artifactId>bcprov-jdk18on</artifactId>
+            <version>1.87</version>
         </dependency>
 
         <!-- Logging -->

@@ -27,12 +27,12 @@ olt <subcommand> [OPTIONS]
 
 #### Optional Arguments by Subcommand
 
-| Argument            | Alias               | `package` | `tokenize` | `encrypt` | `decrypt` | Description                                               | Default                       | Example                                                 |
-| ------------------- | ------------------- | --------- | ---------- | --------- | --------- | --------------------------------------------------------- | ----------------------------- | ------------------------------------------------------- |
-| `-c`                | `--exchange-config` | ✓         | ✓          | ✓         | ✓         | Exchange config JSON path                                 | Date-based default path       | `-c ./quickstart.exchange.json`                         |
-| `--private-key`     |                     | ✓         | ✓          | ✓         | ✓         | Private key PEM used to decrypt the exchange config       | Auto-discovered when possible | `--private-key ~/.openlinktoken/quickstart.private.pem` |
-| `--private-key-env` |                     | ✓         | ✓          | ✓         | ✓         | Environment variable containing the private key PEM       |                               | `--private-key-env OLT_PRIVATE_KEY_PEM`                 |
-| `--mode`            |                     |           | ✓          |           |           | Tokenize mode selector: `default`, `hash-only`, or `demo` | `default`                     | `tokenize --mode hash-only`                             |
+| Argument            | Alias               | `package` | `tokenize` | `encrypt` | `decrypt` | Description                                                                | Default                       | Example                                                 |
+| ------------------- | ------------------- | --------- | ---------- | --------- | --------- | -------------------------------------------------------------------------- | ----------------------------- | ------------------------------------------------------- |
+| `-c`                | `--exchange-config` | ✓         | ✓          | ✓         | ✓         | Exchange config JSON path                                                  | Date-based default path       | `-c ./quickstart.exchange.json`                         |
+| `--private-key`     |                     | ✓         | ✓          | ✓         | ✓         | Private PEM key or JSON private bundle used to decrypt the exchange config | Auto-discovered when possible | `--private-key ~/.openlinktoken/quickstart.private.pem` |
+| `--private-key-env` |                     | ✓         | ✓          | ✓         | ✓         | Environment variable containing the private PEM key or JSON private bundle |                               | `--private-key-env OLT_PRIVATE_KEY_PEM`                 |
+| `--mode`            |                     |           | ✓          |           |           | Tokenize mode selector: `default`, `hash-only`, or `demo`                  | `default`                     | `tokenize --mode hash-only`                             |
 
 If a matching key already exists under `~/.openlinktoken/`, you can omit
 `--private-key` and `--private-key-env` for the commands that use an exchange
@@ -154,7 +154,7 @@ base64 HMAC values (or lowercase SHA-256 hex for hash-only mode), not
 ```json
 {
   "PythonVersion": "3.11.0",
-  "Version": "2.2.1",
+  "Version": "2.3.0",
   "Platform": "Python",
   "TotalRows": 1,
   "TotalRowsWithInvalidAttributes": 0,

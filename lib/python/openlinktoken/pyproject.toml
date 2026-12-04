@@ -1,6 +1,6 @@
 [project]
 name = "openlinktoken"
-version = "2.2.1"
+version = "2.3.0"
 requires-python = ">=3.10"
 dynamic = [
   "authors",
@@ -11,7 +11,8 @@ dynamic = [
 ]
 dependencies = [
   "cryptography==50.0.2",
-  "jwcrypto==1.6.1",
+  "jwcrypto==1.6.2",
+  "pycryptodome==4.6.0",
   "PyYAML==6.0.3",
 ]
 

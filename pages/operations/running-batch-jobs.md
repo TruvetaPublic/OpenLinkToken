@@ -47,12 +47,12 @@ olt <subcommand> [OPTIONS]
 
 ### Optional Arguments
 
-| Argument            | Alias | Description                                         | Default                       |
-| ------------------- | ----- | --------------------------------------------------- | ----------------------------- |
-| `--private-key`     |       | Private key PEM used to decrypt the exchange config | Auto-discovered when possible |
-| `--private-key-env` |       | Environment variable containing the private key PEM |                               |
-| `tokenize`          |       | Tokenize without encryption                         | Subcommand                    |
-| `decrypt`           |       | Decrypt mode                                        | Subcommand                    |
+| Argument            | Alias | Description                                                                | Default                       |
+| ------------------- | ----- | -------------------------------------------------------------------------- | ----------------------------- |
+| `--private-key`     |       | Private PEM key or JSON private bundle used to decrypt the exchange config | Auto-discovered when possible |
+| `--private-key-env` |       | Environment variable containing the private PEM key or JSON private bundle |                               |
+| `tokenize`          |       | Tokenize without encryption                                                | Subcommand                    |
+| `decrypt`           |       | Decrypt mode                                                               | Subcommand                    |
 
 ### CLI Example
 
@@ -195,7 +195,7 @@ unwrapped values rather than `olt.V1` strings.
 {
   "Platform": "Java",
   "JavaVersion": "21.0.0",
-  "Version": "2.2.1",
+  "Version": "2.3.0",
   "TotalRows": 100,
   "TotalRowsWithInvalidAttributes": 3,
   "InvalidAttributesByType": { "BirthDate": 2, "PostalCode": 1 },
