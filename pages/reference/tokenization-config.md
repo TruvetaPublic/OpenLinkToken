@@ -131,6 +131,8 @@ currently accepts these canonical names and aliases:
 | ---------------------- | ------------------------------------- |
 | `Age`                  | —                                     |
 | `BirthDate`            | `DateOfBirth`                         |
+| `BirthDay`             | `DayOfBirth`                          |
+| `BirthMonth`           | `MonthOfBirth`                        |
 | `BirthYear`            | `YearOfBirth`                         |
 | `Date`                 | —                                     |
 | `Decimal`              | —                                     |
