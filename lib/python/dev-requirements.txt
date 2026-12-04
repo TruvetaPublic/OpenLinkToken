@@ -294,7 +294,7 @@ python-json-logger==4.2.0
     # via jupyter-events
 pywin32-ctypes==0.2.3 ; sys_platform == 'win32'
     # via pyinstaller
-pywinpty==3.1.2 ; os_name == 'nt'
+pywinpty==3.1.2 ; (os_name == 'nt' and platform_machine != 'x86_64') or (os_name == 'nt' and sys_platform != 'linux')
     # via
     #   jupyter-server
     #   jupyter-server-terminals
