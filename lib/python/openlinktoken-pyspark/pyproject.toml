@@ -11,7 +11,7 @@ dynamic = [
 dependencies = [
   "openlinktoken==2.2.1",
   "pycryptodome==4.5.0",
-  "jwcrypto==1.6.1",
+  "jwcrypto==1.6.2",
 ]
 
 [project.optional-dependencies]
