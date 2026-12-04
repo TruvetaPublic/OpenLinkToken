@@ -335,7 +335,7 @@ rpds-py==2026.9.1 ; python_full_version >= '3.11'
 ruff==0.17.6
 send2trash==2.2.0
     # via jupyter-server
-setuptools==83.0.0
+setuptools==84.1.0
     # via pyinstaller
 six==1.17.0
     # via
