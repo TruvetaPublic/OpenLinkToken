@@ -16,30 +16,30 @@ dependencies = [
 
 [project.optional-dependencies]
 spark41 = [
-  "pyspark==4.1.0",
-  "pyarrow==25.0.1",
+  "pyspark==3.5.8",
+  "pyarrow==23.0.1",
   "pandas==2.2.3; python_version < '3.11'",
   "pandas==3.0.3; python_version >= '3.11'",
 ]
 spark40 = [
-  "pyspark==4.0.1",
-  "pyarrow==25.0.1",
+  "pyspark==3.5.8",
+  "pyarrow==23.0.1",
   "pandas==2.2.3; python_version < '3.11'",
   "pandas==3.0.3; python_version >= '3.11'",
 ]
 spark35 = [
-  "pyspark==3.5.5",
-  "pyarrow==19.0.0",
+  "pyspark==3.5.8",
+  "pyarrow==23.0.1",
   "pandas==2.2.3; python_version < '3.11'",
   "pandas==3.0.3; python_version >= '3.11'",
-  "setuptools==83.0.0; python_version >= '3.12'",
+  "setuptools==84.1.0; python_version >= '3.12'",
 ]
 spark34 = [
-  "pyspark==3.4.4",
-  "pyarrow==22.0.0",
+  "pyspark==3.5.8",
+  "pyarrow==23.0.1",
   "pandas==2.1.4; python_version < '3.11'",
   "pandas==3.0.3; python_version >= '3.11'",
-  "setuptools==83.0.0; python_version >= '3.12'",
+  "setuptools==84.1.0; python_version >= '3.12'",
 ]
 dev = [
   "pytest==9.2.0",
@@ -51,7 +51,7 @@ dev = [
 ]
 
 [build-system]
-requires = ["setuptools==84.0.0", "wheel==0.48.0"]
+requires = ["setuptools==84.1.0", "wheel==0.48.0"]
 build-backend = "setuptools.build_meta"
 
 [tool.uv]
