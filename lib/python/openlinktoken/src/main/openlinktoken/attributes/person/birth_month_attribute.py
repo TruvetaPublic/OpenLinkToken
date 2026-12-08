@@ -3,14 +3,13 @@
 import re
 from typing import List
 
-from openlinktoken.attributes.base_attribute import BaseAttribute
-from openlinktoken.attributes.validation import RegexValidator
+from openlinktoken.attributes.general.string_attribute import StringAttribute
 
 
-class BirthMonthAttribute(BaseAttribute):
+class BirthMonthAttribute(StringAttribute):
     """Represents the birth month attribute.
 
-    This class extends BaseAttribute and provides functionality for working with
+    This class extends StringAttribute and provides functionality for working with
     birth month fields. It recognizes "BirthMonth" and "MonthOfBirth" as valid
     aliases for this attribute type.
 
@@ -25,12 +24,7 @@ class BirthMonthAttribute(BaseAttribute):
     # ASCII classes instead of \d and \s, which match non-ASCII digits and spaces in Python but not in
     # Java; this keeps both implementations accepting identical inputs. Format and range are checked
     # together, so values such as "0", "13", "+1", and "001" are rejected rather than coerced.
-    VALIDATION_PATTERN = r"^[ \t\n\x0B\f\r]*(0?[1-9]|1[0-2])[ \t\n\x0B\f\r]*$"
-    _MONTH_PATTERN = re.compile(VALIDATION_PATTERN)
-
-    def __init__(self):
-        """Initialize the BirthMonthAttribute with month format and range validation."""
-        super().__init__([RegexValidator(self.VALIDATION_PATTERN)])
+    _MONTH_PATTERN = re.compile(r"^[ \t\n\x0B\f\r]*(0?[1-9]|1[0-2])[ \t\n\x0B\f\r]*$")
 
     def get_name(self) -> str:
         """Get the name of the attribute.
@@ -48,8 +42,19 @@ class BirthMonthAttribute(BaseAttribute):
         """
         return self.ALIASES.copy()
 
+    def validate(self, value: str) -> bool:
+        """Validate that the raw value is a month from 1 through 12.
+
+        Args:
+            value: The birth month string to validate
+
+        Returns:
+            bool: True if the value is a month from 1 through 12
+        """
+        return super().validate(value) and self._MONTH_PATTERN.fullmatch(value) is not None
+
     def normalize(self, value: str) -> str:
-        """Trim the value and zero-pad a valid month to two digits.
+        """Trim a valid month and zero-pad it to two digits.
 
         Args:
             value: The birth month string to normalize
@@ -60,11 +65,8 @@ class BirthMonthAttribute(BaseAttribute):
         Raises:
             ValueError: If the value is None or is not a month from 1 through 12
         """
-        if value is None:
-            raise ValueError("Birth month value cannot be null")
-
-        match = self._MONTH_PATTERN.fullmatch(value)
-        if not match:
+        # Validate the raw value first: Java trim() and Python strip() remove different characters.
+        if not self.validate(value):
             raise ValueError(f"Invalid birth month: {value}")
 
-        return match.group(1).zfill(2)
+        return super().normalize(value).zfill(2)

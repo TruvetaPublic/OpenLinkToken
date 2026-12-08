@@ -1,17 +1,14 @@
 /* SPDX-License-Identifier: MIT */
 package org.openlinktoken.attributes.person;
 
-import java.util.List;
-import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import org.openlinktoken.attributes.BaseAttribute;
-import org.openlinktoken.attributes.validation.RegexValidator;
+import org.openlinktoken.attributes.general.StringAttribute;
 
 /**
  * Represents the birth month attribute.
  *
- * This class extends BaseAttribute and provides functionality for working with
+ * This class extends StringAttribute and provides functionality for working with
  * birth month fields. It recognizes "BirthMonth" and "MonthOfBirth" as valid
  * aliases for this attribute type.
  *
@@ -19,7 +16,7 @@ import org.openlinktoken.attributes.validation.RegexValidator;
  * zero-padded and surrounded by whitespace, and normalizes it to exactly two
  * digits (for example, "1" and "01" both normalize to "01").
  */
-public class BirthMonthAttribute extends BaseAttribute {
+public class BirthMonthAttribute extends StringAttribute {
 
     private static final String NAME = "BirthMonth";
     private static final String[] ALIASES = new String[] { NAME, "MonthOfBirth" };
@@ -33,13 +30,8 @@ public class BirthMonthAttribute extends BaseAttribute {
      * Format and range are checked together, so values such as {@code 0},
      * {@code 13}, {@code +1}, and {@code 001} are rejected rather than coerced.
      */
-    private static final String MONTH_REGEX = "^[ \\t\\n\\x0B\\f\\r]*(0?[1-9]|1[0-2])[ \\t\\n\\x0B\\f\\r]*$";
-    private static final Pattern MONTH_PATTERN = Pattern.compile(MONTH_REGEX);
-
-    /** Creates a birth-month attribute that accepts months 1 through 12. */
-    public BirthMonthAttribute() {
-        super(List.of(new RegexValidator(MONTH_REGEX)));
-    }
+    private static final Pattern MONTH_PATTERN =
+            Pattern.compile("^[ \\t\\n\\x0B\\f\\r]*(0?[1-9]|1[0-2])[ \\t\\n\\x0B\\f\\r]*$");
 
     /** {@inheritDoc} The canonical attribute name is {@code "BirthMonth"}. */
     @Override
@@ -54,7 +46,18 @@ public class BirthMonthAttribute extends BaseAttribute {
     }
 
     /**
-     * Trims the value and zero-pads a valid month to two digits.
+     * Validates that the raw value is a month from 1 through 12.
+     *
+     * @param value the birth month to validate
+     * @return {@code true} if the value is a month from 1 through 12
+     */
+    @Override
+    public boolean validate(String value) {
+        return super.validate(value) && MONTH_PATTERN.matcher(value).matches();
+    }
+
+    /**
+     * Trims a valid month and zero-pads it to two digits.
      *
      * @param value the birth month to normalize
      * @return the month as two digits, from {@code "01"} through {@code "12"}
@@ -62,16 +65,12 @@ public class BirthMonthAttribute extends BaseAttribute {
      */
     @Override
     public String normalize(String value) {
-        if (value == null) {
-            throw new IllegalArgumentException("Birth month value cannot be null");
-        }
-
-        Matcher matcher = MONTH_PATTERN.matcher(value);
-        if (!matcher.matches()) {
+        // Validate the raw value first: Java trim() and Python strip() remove different characters.
+        if (!validate(value)) {
             throw new IllegalArgumentException("Invalid birth month: " + value);
         }
 
-        String month = matcher.group(1);
+        String month = super.normalize(value);
         return month.length() == 1 ? "0" + month : month;
     }
 

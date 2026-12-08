@@ -3,14 +3,13 @@
 import re
 from typing import List
 
-from openlinktoken.attributes.base_attribute import BaseAttribute
-from openlinktoken.attributes.validation import RegexValidator
+from openlinktoken.attributes.general.string_attribute import StringAttribute
 
 
-class BirthDayAttribute(BaseAttribute):
+class BirthDayAttribute(StringAttribute):
     """Represents the birth day-of-month attribute.
 
-    This class extends BaseAttribute and provides functionality for working with
+    This class extends StringAttribute and provides functionality for working with
     the day-of-month component of a birth date. It recognizes "BirthDay" and
     "DayOfBirth" as valid aliases for this attribute type.
 
@@ -26,12 +25,7 @@ class BirthDayAttribute(BaseAttribute):
     # ASCII classes instead of \d and \s, which match non-ASCII digits and spaces in Python but not in
     # Java; this keeps both implementations accepting identical inputs. Format and range are checked
     # together, so values such as "0", "32", "+1", and "001" are rejected rather than coerced.
-    VALIDATION_PATTERN = r"^[ \t\n\x0B\f\r]*(0?[1-9]|[12][0-9]|3[01])[ \t\n\x0B\f\r]*$"
-    _DAY_PATTERN = re.compile(VALIDATION_PATTERN)
-
-    def __init__(self):
-        """Initialize the BirthDayAttribute with day-of-month format and range validation."""
-        super().__init__([RegexValidator(self.VALIDATION_PATTERN)])
+    _DAY_PATTERN = re.compile(r"^[ \t\n\x0B\f\r]*(0?[1-9]|[12][0-9]|3[01])[ \t\n\x0B\f\r]*$")
 
     def get_name(self) -> str:
         """Get the name of the attribute.
@@ -49,8 +43,19 @@ class BirthDayAttribute(BaseAttribute):
         """
         return self.ALIASES.copy()
 
+    def validate(self, value: str) -> bool:
+        """Validate that the raw value is a day of the month from 1 through 31.
+
+        Args:
+            value: The birth day-of-month string to validate
+
+        Returns:
+            bool: True if the value is a day from 1 through 31
+        """
+        return super().validate(value) and self._DAY_PATTERN.fullmatch(value) is not None
+
     def normalize(self, value: str) -> str:
-        """Trim the value and zero-pad a valid day of the month to two digits.
+        """Trim a valid day of the month and zero-pad it to two digits.
 
         Args:
             value: The birth day-of-month string to normalize
@@ -61,11 +66,8 @@ class BirthDayAttribute(BaseAttribute):
         Raises:
             ValueError: If the value is None or is not a day from 1 through 31
         """
-        if value is None:
-            raise ValueError("Birth day value cannot be null")
-
-        match = self._DAY_PATTERN.fullmatch(value)
-        if not match:
+        # Validate the raw value first: Java trim() and Python strip() remove different characters.
+        if not self.validate(value):
             raise ValueError(f"Invalid birth day: {value}")
 
-        return match.group(1).zfill(2)
+        return super().normalize(value).zfill(2)
