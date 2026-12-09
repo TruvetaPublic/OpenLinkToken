@@ -62,7 +62,7 @@ public class BirthDayAttribute extends StringAttribute {
     @Override
     public String normalize(String value) {
         // Validate before trimming so unsupported whitespace is not silently accepted.
-        if (!validate(value)) {
+        if (value == null || !DAY_PATTERN.matcher(value).matches()) {
             throw new IllegalArgumentException("Invalid birth day: " + value);
         }
 

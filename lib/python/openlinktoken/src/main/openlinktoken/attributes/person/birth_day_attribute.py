@@ -66,7 +66,7 @@ class BirthDayAttribute(StringAttribute):
             ValueError: If the value is None or is not a day from 1 through 31
         """
         # Validate before trimming so unsupported whitespace is not silently accepted.
-        if not self.validate(value):
+        if value is None or self._DAY_PATTERN.fullmatch(value) is None:
             raise ValueError(f"Invalid birth day: {value}")
 
         return super().normalize(value).zfill(2)

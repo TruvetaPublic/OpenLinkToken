@@ -65,7 +65,7 @@ class BirthMonthAttribute(StringAttribute):
             ValueError: If the value is None or is not a month from 1 through 12
         """
         # Validate before trimming so unsupported whitespace is not silently accepted.
-        if not self.validate(value):
+        if value is None or self._MONTH_PATTERN.fullmatch(value) is None:
             raise ValueError(f"Invalid birth month: {value}")
 
         return super().normalize(value).zfill(2)
