@@ -1,6 +1,6 @@
 [project]
 name = "openlinktoken-pyspark"
-version = "2.2.1"
+version = "2.3.0"
 requires-python = ">=3.10"
 dynamic = [
   "authors",
@@ -32,14 +32,14 @@ spark35 = [
   "pyarrow==19.0.0",
   "pandas==2.2.3; python_version < '3.11'",
   "pandas==3.0.3; python_version >= '3.11'",
-  "setuptools==83.0.0; python_version >= '3.12'",
+  "setuptools==84.1.0; python_version >= '3.12'",
 ]
 spark34 = [
   "pyspark==3.4.4",
   "pyarrow==22.0.0",
   "pandas==2.1.4; python_version < '3.11'",
   "pandas==3.0.3; python_version >= '3.11'",
-  "setuptools==83.0.0; python_version >= '3.12'",
+  "setuptools==84.1.0; python_version >= '3.12'",
 ]
 dev = [
   "pytest==9.2.0",
@@ -51,7 +51,7 @@ dev = [
 ]
 
 [build-system]
-requires = ["setuptools==84.0.0", "wheel==0.48.0"]
+requires = ["setuptools==84.1.0", "wheel==0.48.0"]
 build-backend = "setuptools.build_meta"
 
 [tool.uv]

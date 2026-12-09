@@ -19,7 +19,7 @@ except FileNotFoundError:
 
 setup(
     name="openlinktoken",
-    version="2.2.1",
+    version="2.3.0",
     author="Open Link Token Contributors",
     description="Open Link Token Python core library for record linkage",
     long_description=long_description,
