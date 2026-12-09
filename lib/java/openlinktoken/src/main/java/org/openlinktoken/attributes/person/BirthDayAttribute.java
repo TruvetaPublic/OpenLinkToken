@@ -23,13 +23,8 @@ public class BirthDayAttribute extends StringAttribute {
     private static final String[] ALIASES = new String[] { NAME, "DayOfBirth" };
 
     /**
-     * Regular expression for a valid birth day of the month.
-     *
-     * The whitespace and digit classes are spelled out as ASCII so that the Java
-     * and Python implementations accept exactly the same inputs; Python's
-     * {@code \d} and {@code \s} also match non-ASCII digits and spaces.
-     * Format and range are checked together, so values such as {@code 0},
-     * {@code 32}, {@code +1}, and {@code 001} are rejected rather than coerced.
+     * Accepts only ASCII digits and surrounding ASCII whitespace.
+     * Format and range are checked together.
      */
     private static final Pattern DAY_PATTERN =
             Pattern.compile("^[ \\t\\n\\x0B\\f\\r]*(0?[1-9]|[12][0-9]|3[01])[ \\t\\n\\x0B\\f\\r]*$");
@@ -66,7 +61,7 @@ public class BirthDayAttribute extends StringAttribute {
      */
     @Override
     public String normalize(String value) {
-        // Validate the raw value first: Java trim() and Python strip() remove different characters.
+        // Validate before trimming so unsupported whitespace is not silently accepted.
         if (!validate(value)) {
             throw new IllegalArgumentException("Invalid birth day: " + value);
         }
