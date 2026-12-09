@@ -21,9 +21,8 @@ class BirthMonthAttribute(StringAttribute):
     NAME = "BirthMonth"
     ALIASES = [NAME, "MonthOfBirth"]
 
-    # ASCII classes instead of \d and \s, which match non-ASCII digits and spaces in Python but not in
-    # Java; this keeps both implementations accepting identical inputs. Format and range are checked
-    # together, so values such as "0", "13", "+1", and "001" are rejected rather than coerced.
+    # Accepts only ASCII digits and surrounding ASCII whitespace.
+    # Format and range are checked together.
     _MONTH_PATTERN = re.compile(r"^[ \t\n\x0B\f\r]*(0?[1-9]|1[0-2])[ \t\n\x0B\f\r]*$")
 
     def get_name(self) -> str:
@@ -65,7 +64,7 @@ class BirthMonthAttribute(StringAttribute):
         Raises:
             ValueError: If the value is None or is not a month from 1 through 12
         """
-        # Validate the raw value first: Java trim() and Python strip() remove different characters.
+        # Validate before trimming so unsupported whitespace is not silently accepted.
         if not self.validate(value):
             raise ValueError(f"Invalid birth month: {value}")
 
