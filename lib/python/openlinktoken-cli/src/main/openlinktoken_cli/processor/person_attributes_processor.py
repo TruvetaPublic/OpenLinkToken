@@ -250,8 +250,6 @@ class PersonAttributesProcessor:
 
         # Update metadata if provided
         if metadata_map is not None:
-            if population_metadata is not None:
-                metadata_map[PersonAttributesProcessor.POPULATION_DISTRIBUTION] = population_metadata
             metadata_map[PersonAttributesProcessor.TOTAL_ROWS] = row_counter
             metadata_map[PersonAttributesProcessor.TOTAL_ROWS_WITH_INVALID_ATTRIBUTES] = total_invalid_rows
             # Alphabetize attribute and token rule keys for deterministic metadata output
@@ -261,6 +259,8 @@ class PersonAttributesProcessor:
             metadata_map[PersonAttributesProcessor.BLANK_TOKENS_BY_RULE_KEY] = dict(
                 sorted(blank_tokens_by_rule_count.items())
             )
+            if population_metadata is not None:
+                metadata_map[PersonAttributesProcessor.POPULATION_DISTRIBUTION] = population_metadata
 
         return PersonAttributesProcessingSummary(
             total_rows=row_counter,

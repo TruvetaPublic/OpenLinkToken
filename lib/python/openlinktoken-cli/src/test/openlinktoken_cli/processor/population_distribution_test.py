@@ -4,6 +4,7 @@ from datetime import date
 
 import pytest
 
+from openlinktoken.attributes.person.postal_code_attribute import PostalCodeAttribute
 from openlinktoken_cli.processor.population_distribution import PopulationDistribution
 
 REFERENCE_DATE = date(2026, 6, 15)
@@ -85,6 +86,16 @@ class TestPopulationDistribution:
         geography = _distribution_for([{"PostalCode": postal_code}])[PopulationDistribution.GEOGRAPHY]
 
         assert geography == {country: {prefix: 1}}
+
+    def test_geography_does_not_depend_on_postal_implementation_order(self, monkeypatch):
+        implementations = PostalCodeAttribute().get_attribute_implementations()[::-1]
+        monkeypatch.setattr(PostalCodeAttribute, "get_attribute_implementations", lambda self: implementations)
+
+        geography = _distribution_for([{"PostalCode": "02138"}, {"PostalCode": "m5v3l9"}])[
+            PopulationDistribution.GEOGRAPHY
+        ]
+
+        assert geography == {"US": {"0": 1}, "CA": {"M": 1}}
 
     @pytest.mark.parametrize(
         "postal_code, country",

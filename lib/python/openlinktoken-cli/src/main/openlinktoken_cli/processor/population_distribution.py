@@ -12,6 +12,7 @@ from openlinktoken.attributes.person.canadian_postal_code_attribute import Canad
 from openlinktoken.attributes.person.postal_code_attribute import PostalCodeAttribute
 from openlinktoken.attributes.person.sex_attribute import SexAttribute
 from openlinktoken.attributes.person.us_postal_code_attribute import USPostalCodeAttribute
+from openlinktoken.attributes.serializable_attribute import SerializableAttribute
 
 
 class PopulationDistribution:
@@ -56,12 +57,15 @@ class PopulationDistribution:
         """
         self._reference_date = reference_date or datetime.now(timezone.utc).date()
         self._birth_date_attribute = BirthDateAttribute()
-        # Mirror PostalCodeAttribute, which accepts partial (ZIP-3 style) postal codes.
-        self._postal_code_attributes: List[Tuple[str, Any, str]] = [
-            (self.COUNTRY_US, USPostalCodeAttribute(min_length=3), USPostalCodeAttribute.US_ZIP_REGEX),
+        # Share tokenization's postal validators and normalization settings.
+        implementations = {
+            attribute.get_name(): attribute for attribute in PostalCodeAttribute().get_attribute_implementations()
+        }
+        self._postal_code_attributes: List[Tuple[str, SerializableAttribute, str]] = [
+            (self.COUNTRY_US, implementations[USPostalCodeAttribute.NAME], USPostalCodeAttribute.US_ZIP_REGEX),
             (
                 self.COUNTRY_CA,
-                CanadianPostalCodeAttribute(min_length=3),
+                implementations[CanadianPostalCodeAttribute.NAME],
                 CanadianPostalCodeAttribute.CANADIAN_POSTAL_REGEX,
             ),
         ]
@@ -162,7 +166,7 @@ class PopulationDistribution:
 
         for country, attribute, _ in self._postal_code_attributes:
             if attribute.validate(postal_code):
-                return country, attribute.normalize(postal_code)[0].upper()
+                return country, attribute.normalize(postal_code)[0]
 
         for country, _, format_pattern in self._postal_code_attributes:
             if re.match(format_pattern, postal_code):
