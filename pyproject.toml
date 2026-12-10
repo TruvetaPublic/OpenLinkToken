@@ -22,23 +22,23 @@ openlinktoken-core-ai = { workspace = true }
 
 [dependency-groups]
 dev = [
-   "cryptography==50.0.2",
-   "jwcrypto==1.6.2",
+   "cryptography==51.0.0",
+   "jwcrypto==1.6.3",
    "csv2parquet==0.0.9",
    "pytest==9.2.0",
    "pytest-cov==7.1.0",
    "ruff==0.17.6",
-   "pycryptodome==4.6.0",
+   "pycryptodome==4.7.0",
    "jupyter==1.1.1",
    "notebook==7.6.5",
    "ipykernel==7.3.0",
-   "prek==0.5.12",
+   "prek==0.6.0",
    "autoflake==2.4.0",
    "pyinstaller==6.22.3",
 ]
 tools = [
-    "faker==40.63.0",
-    "pycryptodome==4.6.0",
+    "faker==40.69.0",
+    "pycryptodome==4.7.0",
 ]
 [tool.ruff]
 line-length = 120
