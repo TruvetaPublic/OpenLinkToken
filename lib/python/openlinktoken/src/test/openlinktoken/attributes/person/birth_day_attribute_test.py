@@ -69,14 +69,12 @@ class TestBirthDayAttribute:
     def test_invalid_day_should_be_rejected_without_coercion(self, birth_day_attribute, value):
         """Test that out-of-range, signed, over-padded, non-ASCII, and nonnumeric values are rejected."""
         assert birth_day_attribute.validate(value) is False
-        with pytest.raises(ValueError):
-            birth_day_attribute.normalize(value)
+        assert birth_day_attribute.normalize(value) is None
 
     def test_none_should_be_rejected(self, birth_day_attribute):
-        """Test that None fails validation and normalization."""
+        """Test that None fails validation and normalizes to None."""
         assert birth_day_attribute.validate(None) is False
-        with pytest.raises(ValueError):
-            birth_day_attribute.normalize(None)
+        assert birth_day_attribute.normalize(None) is None
 
     def test_serialization(self, birth_day_attribute):
         """Test that a pickled attribute behaves identically after unpickling."""

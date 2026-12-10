@@ -56,14 +56,14 @@ public class BirthDayAttribute extends StringAttribute {
      * Trims a valid day of the month and zero-pads it to two digits.
      *
      * @param value the birth day of the month to normalize
-     * @return the day as two digits, from {@code "01"} through {@code "31"}
-     * @throws IllegalArgumentException if the value is {@code null} or is not a day from 1 through 31
+     * @return the day as two digits, from {@code "01"} through {@code "31"},
+     *         or {@code null} if the input is null or invalid
      */
     @Override
     public String normalize(String value) {
         // Reject unsupported whitespace before trimming.
         if (value == null || !DAY_PATTERN.matcher(value).matches()) {
-            throw new IllegalArgumentException("Invalid birth day: " + value);
+            return null;
         }
 
         String day = super.normalize(value);

@@ -4,7 +4,7 @@ package org.openlinktoken.attributes.person;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.ByteArrayInputStream;
@@ -65,15 +65,14 @@ class BirthDayAttributeTest {
     void validateAndNormalize_InvalidDay_ShouldRejectWithoutCoercion() {
         for (String input : INVALID_VALUES) {
             assertFalse(birthDayAttribute.validate(input), "Should be invalid: [" + input + "]");
-            assertThrows(IllegalArgumentException.class, () -> birthDayAttribute.normalize(input),
-                    "Normalize should reject: [" + input + "]");
+            assertNull(birthDayAttribute.normalize(input), "Normalize should return null for: [" + input + "]");
         }
     }
 
     @Test
     void validateAndNormalize_Null_ShouldRejectNull() {
         assertFalse(birthDayAttribute.validate(null));
-        assertThrows(IllegalArgumentException.class, () -> birthDayAttribute.normalize(null));
+        assertNull(birthDayAttribute.normalize(null));
     }
 
     @Test

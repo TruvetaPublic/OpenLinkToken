@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 
 import re
-from typing import List
+from typing import List, Optional
 
 from openlinktoken.attributes.general.string_attribute import StringAttribute
 
@@ -52,20 +52,18 @@ class BirthMonthAttribute(StringAttribute):
         """
         return super().validate(value) and self._MONTH_PATTERN.fullmatch(value) is not None
 
-    def normalize(self, value: str) -> str:
+    def normalize(self, value: Optional[str]) -> Optional[str]:
         """Trim a valid month and zero-pad it to two digits.
 
         Args:
             value: The birth month string to normalize
 
         Returns:
-            str: The month as two digits, from "01" through "12"
-
-        Raises:
-            ValueError: If the value is None or is not a month from 1 through 12
+            Optional[str]: The month as two digits, from "01" through "12",
+                or None if the input is None or invalid
         """
         # Reject unsupported whitespace before trimming.
         if value is None or self._MONTH_PATTERN.fullmatch(value) is None:
-            raise ValueError(f"Invalid birth month: {value}")
+            return None
 
         return super().normalize(value).zfill(2)

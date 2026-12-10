@@ -55,14 +55,14 @@ public class BirthMonthAttribute extends StringAttribute {
      * Trims a valid month and zero-pads it to two digits.
      *
      * @param value the birth month to normalize
-     * @return the month as two digits, from {@code "01"} through {@code "12"}
-     * @throws IllegalArgumentException if the value is {@code null} or is not a month from 1 through 12
+     * @return the month as two digits, from {@code "01"} through {@code "12"},
+     *         or {@code null} if the input is null or invalid
      */
     @Override
     public String normalize(String value) {
         // Reject unsupported whitespace before trimming.
         if (value == null || !MONTH_PATTERN.matcher(value).matches()) {
-            throw new IllegalArgumentException("Invalid birth month: " + value);
+            return null;
         }
 
         String month = super.normalize(value);

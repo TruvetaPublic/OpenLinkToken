@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 
 import re
-from typing import List
+from typing import List, Optional
 
 from openlinktoken.attributes.general.string_attribute import StringAttribute
 
@@ -53,20 +53,18 @@ class BirthDayAttribute(StringAttribute):
         """
         return super().validate(value) and self._DAY_PATTERN.fullmatch(value) is not None
 
-    def normalize(self, value: str) -> str:
+    def normalize(self, value: Optional[str]) -> Optional[str]:
         """Trim a valid day of the month and zero-pad it to two digits.
 
         Args:
             value: The birth day-of-month string to normalize
 
         Returns:
-            str: The day as two digits, from "01" through "31"
-
-        Raises:
-            ValueError: If the value is None or is not a day from 1 through 31
+            Optional[str]: The day as two digits, from "01" through "31",
+                or None if the input is None or invalid
         """
         # Reject unsupported whitespace before trimming.
         if value is None or self._DAY_PATTERN.fullmatch(value) is None:
-            raise ValueError(f"Invalid birth day: {value}")
+            return None
 
         return super().normalize(value).zfill(2)
