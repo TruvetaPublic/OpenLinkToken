@@ -1024,6 +1024,7 @@ class TestTokenCompatibility:
                 "TotalRowsWithInvalidAttributes",
                 "InvalidAttributesByType",
                 "BlankTokensByRule",
+                "PopulationDistribution",
             }
             assert set(python_meta) == expected_fields, python_meta
 

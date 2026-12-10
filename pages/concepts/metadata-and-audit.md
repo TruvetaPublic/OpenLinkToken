@@ -24,8 +24,10 @@ The summary combines:
 - total processed rows (`TotalRows`);
 - distinct rows with invalid attributes
   (`TotalRowsWithInvalidAttributes`);
-- invalid-attribute counts (`InvalidAttributesByType`); and
-- blank-token counts by rule (`BlankTokensByRule`).
+- invalid-attribute counts (`InvalidAttributesByType`);
+- blank-token counts by rule (`BlankTokensByRule`); and
+- for standard tokenization, aggregate age, gender, and postal-geography
+  counts for every input record (`PopulationDistribution`).
 
 Use the [Metadata Format reference](../reference/metadata-format.md) for the
 schema, file naming, and interpretation details.
@@ -33,9 +35,9 @@ schema, file naming, and interpretation details.
 ## Practical use
 
 Store the metadata with its token output when investigating validation failures
-or comparing runs. The default CLI metadata contains no raw person values or
-secret bytes, but counts and runtime information may still be operationally
-sensitive.
+or comparing runs. The default CLI metadata contains no record-level person values
+or secret bytes, but counts, low-count population buckets, and runtime
+information may still be operationally sensitive.
 
 ## Related concepts
 
