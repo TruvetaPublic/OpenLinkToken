@@ -18,7 +18,7 @@ dependencies = [
   "csv2parquet==0.0.9",
   "cryptography==50.0.2",
   "urllib3==2.8.0",
-  "jwcrypto==1.6.1",
+  "jwcrypto==1.6.2",
   "packaging==26.3",
   "installer==1.1.0",
 ]

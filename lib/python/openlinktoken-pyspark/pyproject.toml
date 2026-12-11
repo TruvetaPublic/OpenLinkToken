@@ -9,9 +9,9 @@ dynamic = [
   "urls",
 ]
 dependencies = [
-  "openlinktoken==2.2.0",
-  "pycryptodome==4.3.0",
-  "jwcrypto==1.6.1",
+  "openlinktoken==2.2.1",
+  "pycryptodome==4.6.0",
+  "jwcrypto==1.6.2",
 ]
 
 [project.optional-dependencies]
@@ -46,7 +46,7 @@ dev = [
   "pytest-cov==7.1.0",
   "flake8==7.3.0",
   "jupyter==1.1.1",
-  "notebook==7.6.4",
+  "notebook==7.6.5",
   "ipykernel==7.3.0",
 ]
 
