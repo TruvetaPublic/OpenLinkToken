@@ -21,6 +21,7 @@ from openlinktoken.tokentransformer.jwe_match_token_formatter import JweMatchTok
 from openlinktoken.tokentransformer.token_transformer import TokenTransformer
 from openlinktoken_cli.io.person_attributes_reader import PersonAttributesReader
 from openlinktoken_cli.io.person_attributes_writer import PersonAttributesWriter
+from openlinktoken_cli.processor.population_distribution import PopulationDistribution
 from openlinktoken_cli.processor.token_constants import TokenConstants
 from openlinktoken_cli.util.record_id_hasher import RecordIdHasher
 
@@ -44,6 +45,7 @@ class PersonAttributesProcessingSummary:
     total_rows_with_invalid_attributes: int
     invalid_attributes_by_type: Dict[str, int]
     blank_tokens_by_rule: Dict[str, int]
+    population_distribution: Optional[Dict[str, Any]] = None
 
 
 class PersonAttributesProcessor:
@@ -61,6 +63,7 @@ class PersonAttributesProcessor:
     TOTAL_ROWS_WITH_INVALID_ATTRIBUTES = "TotalRowsWithInvalidAttributes"
     INVALID_ATTRIBUTES_BY_TYPE = "InvalidAttributesByType"
     BLANK_TOKENS_BY_RULE_KEY = "BlankTokensByRule"
+    POPULATION_DISTRIBUTION = "PopulationDistribution"
 
     def __init__(self):
         """Initialize a processor instance without storing instance state.
@@ -205,9 +208,14 @@ class PersonAttributesProcessor:
             crypto_suite,
         )
 
+        # Population distributions describe the standard T1-T5 input population only;
+        # config-driven (custom) token definitions are excluded.
+        population_distribution = PopulationDistribution() if isinstance(token_definition, TokenDefinition) else None
+        rows = population_distribution.observe(reader) if population_distribution else reader
+
         try:
             row_counter, total_invalid_rows = PersonAttributesProcessor._process_rows(
-                reader,
+                rows,
                 writer,
                 token_generator,
                 invalid_attribute_count,
@@ -238,6 +246,8 @@ class PersonAttributesProcessor:
         total_blank_tokens = sum(blank_tokens_by_rule_count.values())
         logger.info(f"Total blank tokens generated: {total_blank_tokens:,}")
 
+        population_metadata = population_distribution.to_metadata() if population_distribution else None
+
         # Update metadata if provided
         if metadata_map is not None:
             metadata_map[PersonAttributesProcessor.TOTAL_ROWS] = row_counter
@@ -249,12 +259,15 @@ class PersonAttributesProcessor:
             metadata_map[PersonAttributesProcessor.BLANK_TOKENS_BY_RULE_KEY] = dict(
                 sorted(blank_tokens_by_rule_count.items())
             )
+            if population_metadata is not None:
+                metadata_map[PersonAttributesProcessor.POPULATION_DISTRIBUTION] = population_metadata
 
         return PersonAttributesProcessingSummary(
             total_rows=row_counter,
             total_rows_with_invalid_attributes=total_invalid_rows,
             invalid_attributes_by_type=dict(sorted(invalid_attribute_count.items())),
             blank_tokens_by_rule=dict(sorted(blank_tokens_by_rule_count.items())),
+            population_distribution=population_metadata,
         )
 
     @staticmethod

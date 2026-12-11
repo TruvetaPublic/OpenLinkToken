@@ -424,6 +424,79 @@ class TestPersonAttributesProcessor:
         assert summary.invalid_attributes_by_type["BirthDate"] == 1
         assert summary.invalid_attributes_by_type["Sex"] == 1
 
+    def test_standard_process_reports_population_distribution_for_all_input_rows(self):
+        """Rows with invalid attributes still contribute to the population distribution."""
+        rows = [
+            {"RecordId": "1", "BirthDate": "1990-03-29", "Sex": "Female", "PostalCode": "02138"},
+            {"RecordId": "2", "BirthDate": "", "Sex": "Unknown", "PostalCode": "12345"},
+        ]
+        reader = Mock(spec=PersonAttributesReader)
+        reader.__iter__ = Mock(return_value=iter(rows))
+        metadata_map = Metadata().initialize()
+
+        summary = PersonAttributesProcessor.process(
+            reader, Mock(spec=PersonAttributesWriter), [], metadata_map, token_definition=TokenDefinition()
+        )
+
+        distribution = metadata_map[PersonAttributesProcessor.POPULATION_DISTRIBUTION]
+        assert summary.population_distribution == distribution
+        assert sum(distribution["Age"].values()) == 2
+        assert distribution["Age"]["Unknown"] == 1
+        assert distribution["Gender"] == {"Female": 1, "Unknown": 1}
+        assert distribution["Geography"] == {"US": {"0": 1, "Unknown": 1}}
+
+    def test_custom_process_omits_population_distribution(self):
+        """Config-driven (custom) tokenization does not report population distributions."""
+        config = TokenizationConfig(
+            column_mappings={"FirstName": AttributeMappingEntry(column_name="given_nm", type="GivenName")},
+            token_rules={"T1": [TokenRuleEntry(field="FirstName", expression="T|U")]},
+        )
+        resolver = ConfiguredAttributeResolver(config)
+        reader = Mock(spec=PersonAttributesReader)
+        reader.__iter__ = Mock(return_value=iter([{"FirstName": "Ana"}]))
+        metadata_map = Metadata().initialize()
+
+        summary = PersonAttributesProcessor.process(
+            reader,
+            Mock(spec=PersonAttributesWriter),
+            [],
+            metadata_map,
+            token_definition=DynamicTokenDefinition(config, resolver),
+        )
+
+        assert PersonAttributesProcessor.POPULATION_DISTRIBUTION not in metadata_map
+        assert summary.population_distribution is None
+
+    def test_batched_ml1_process_counts_each_row_once_in_population_distribution(self, monkeypatch):
+        """Batched ML1 processing still counts every input row exactly once."""
+
+        class StubProvider:
+            def get_token_id(self):
+                return "ML1"
+
+            def is_enabled(self):
+                return True
+
+            def generate_batch(self, rows):
+                return InferenceBatchResult(["sig"] * len(rows))
+
+        import openlinktoken.core.ai.tokens.ml1_inference_config as ml1_module
+
+        monkeypatch.setattr(token_generator_module, "_inference_provider", StubProvider())
+        monkeypatch.setattr(token_generator_module, "_provider_discovered", True)
+        monkeypatch.setattr(ml1_module.ML1InferenceConfig, "is_enabled", staticmethod(lambda: True))
+        monkeypatch.setattr(ml1_module.ML1InferenceConfig, "get_batch_size", staticmethod(lambda: 2))
+
+        reader = Mock(spec=PersonAttributesReader)
+        reader.__iter__ = Mock(return_value=iter([{"RecordId": str(i), "Sex": "Male"} for i in range(3)]))
+        metadata_map = Metadata().initialize()
+
+        PersonAttributesProcessor.process(
+            reader, Mock(spec=PersonAttributesWriter), [], metadata_map, token_definition=TokenDefinition()
+        )
+
+        assert metadata_map[PersonAttributesProcessor.POPULATION_DISTRIBUTION]["Gender"] == {"Male": 3}
+
     def test_batched_ml1_progress_callback_fires_after_each_batch_flush(self, monkeypatch):
         """Progress callback fires once per flushed batch so counts reflect written records."""
 
