@@ -4,6 +4,27 @@ This document explains the **Gitflow-based** branch strategy and automated workf
 
 We follow Gitflow's separation of `main`, `develop`, `dev/*`, and `release/*` branches, with a few automation-oriented tweaks (notably an automated `main` → `develop` sync after each release).
 
+- [Branch Structure](#branch-structure)
+- [Workflow Diagrams](#workflow-diagrams)
+  - [Standard Feature Development Flow](#standard-feature-development-flow)
+  - [Release Process Flow (Automated)](#release-process-flow-automated)
+  - [PR Auto-Retargeting Flow](#pr-auto-retargeting-flow)
+- [Branch Descriptions](#branch-descriptions)
+  - [`main`](#main)
+  - [`develop`](#develop)
+  - [`release/*`](#release)
+  - [`dev/*`](#dev)
+- [Automated Workflows](#automated-workflows)
+  - [auto-version-bump.yml](#auto-version-bumpyml)
+  - [auto-release.yml](#auto-releaseyml)
+  - [sync-develop-on-merge.yml](#sync-develop-on-mergeyml)
+- [Release Process Examples](#release-process-examples)
+  - [Example 1: Making a Release (Manual Version)](#example-1-making-a-release-manual-version)
+  - [Example 2: Adding a New Feature](#example-2-adding-a-new-feature)
+  - [Example 3: Accidental PR to Main](#example-3-accidental-pr-to-main)
+- [FAQ](#faq)
+- [Related Documentation](#related-documentation)
+
 ## Branch Structure
 
 ```
@@ -52,8 +73,9 @@ graph TB
     H --> D
     G -->|Yes| I[Code Review & Merge to main]
     I --> J["🤖 auto-release workflow runs"]
-    J --> K["Creates git tag vx.y.z<br/>Creates GitHub release<br/>Creates sync PR: main → develop"]
+    J --> K["Creates git tag vx.y.z<br/>Creates GitHub release"]
     K --> L[Release Published]
+    I --> M["🤖 sync-develop-on-merge rebases develop onto main"]
 ```
 
 ### PR Auto-Retargeting Flow
@@ -77,9 +99,9 @@ graph TB
   - Code review required
   - Only accepts PRs from `release/*` branches
 - **Merges from**: `release/*` branches only
-- **Merges to**: `develop` (automatic sync after release)
+- **Syncs to**: `develop` (automatic rebase after a push to `main`)
 - **Tagging**: Releases are automatically tagged `vx.y.z`
-- **Relationship to Gitflow**: In classic Gitflow, `release/*` branches are merged into both `main` and `develop`. In Open Link Token, we merge `release/*` into `main`, then use an automated PR from `main` → `develop` to keep `develop` in sync. Functionally this is equivalent, but fully automated.
+- **Relationship to Gitflow**: In classic Gitflow, `release/*` branches are merged into both `main` and `develop`. In Open Link Token, we merge `release/*` into `main`, then rebase `develop` onto `main` automatically. This carries release changes without adding a sync merge commit.
 
 ### `develop`
 
@@ -89,7 +111,7 @@ graph TB
   - Code review required
 - **Merges from**: `dev/*`
 - **Merges to**: `release/*` branches (for release preparation)
-- **Keeps in sync with `main`**: After each release, an automated PR merges `main` back into `develop`, carrying all release changes (equivalent to Gitflow’s manual `release/*` → `develop` merge).
+- **Keeps in sync with `main`**: After a push to `main`, the dedicated sync workflow rebases `develop` onto `main`. This rewrites `develop`-only commit SHAs; developers must reconcile local branches and open PRs with the updated history.
 
 ### `release/*`
 
@@ -161,8 +183,25 @@ graph TB
    - Creates GitHub release with:
      - Title: `vx.y.z` (e.g., `v1.23.4`)
      - Body: Auto-generated release notes
-   - Creates PR to merge `main` back to `develop` (keeps branches in sync)
-   - Attempts auto-merge of sync PR
+
+### sync-develop-on-merge.yml
+
+**Trigger**: Push to `main`, or a manual run selecting `main`
+
+**Actions**:
+
+1. Creates a release bot App token and fetches `main` and `develop`.
+2. Records the current `develop` SHA and rebases `develop` onto `main`.
+3. Verifies that `main` is an ancestor of the rebased result.
+4. Pushes with an explicit force-with-lease for the recorded `develop` SHA.
+
+Runs are serialized. Conflicts or a rejected push fail the workflow rather than
+discarding changes. Resolve conflicts manually, then retry. A concurrent change
+to `develop` causes the lease to reject the push.
+
+Repository rules must explicitly permit the release bot's direct,
+non-fast-forward updates to `develop`; the workflow does not change branch rules.
+Workflow changes must reach `main` before automatic runs use them.
 
 ## Release Process Examples
 
@@ -188,8 +227,9 @@ git push origin release/1.5.0
 # 🤖 auto-release workflow runs automatically:
 #    - Creates tag v1.5.0
 #    - Creates GitHub release with auto-generated notes
-#    - Creates PR: main → develop (sync)
-#    - Attempts auto-merge of sync PR
+# 🤖 sync-develop-on-merge workflow runs on the push to main:
+#    - Rebases develop onto main
+#    - Pushes with an explicit force-with-lease
 
 # Done! No manual version bumping or release creation needed
 ```
@@ -258,8 +298,9 @@ A: No! The `auto-version-bump` workflow extracts the version from your `release/
 
 - Tag the release
 - Create the GitHub release
-- Open a sync PR from `main` → `develop` so the hotfix is also available in `develop`
-  This is equivalent to Gitflow’s `hotfix/*` flow (hotfix from `main`, merged back to both `main` and `develop`), but implemented using `release/*` naming plus automation.
+
+The separate sync workflow rebases `develop` onto `main` after the push, making
+the hotfix available in `develop` without adding a sync merge commit.
 
 **Q: Can I bypass branch protection?**
 A: Repository admins can override branch protection, but it's strongly discouraged. Follow the release process to maintain code quality and stability.

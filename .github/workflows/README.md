@@ -2,6 +2,15 @@
 
 This folder contains the repository's GitHub Actions workflows for CI, releases, publishing, Pages deployment, and repository maintenance.
 
+- [Contents](#contents)
+  - [CI, quality, and synchronization](#ci-quality-and-synchronization)
+  - [Release and publishing](#release-and-publishing)
+  - [Documentation and repository maintenance](#documentation-and-repository-maintenance)
+- [Editing guidance](#editing-guidance)
+  - [Develop rebase synchronization](#develop-rebase-synchronization)
+  - [Maven Central bundle validation](#maven-central-bundle-validation)
+- [Related files](#related-files)
+
 ## Contents
 
 ### CI, quality, and synchronization
@@ -10,6 +19,7 @@ This folder contains the repository's GitHub Actions workflows for CI, releases,
 - `codeql.yml` - security analysis
 - `multi-language-sync.yml` - cross-language sync validation
 - `validate-pr-target.yml` - PR target enforcement
+- `sync-develop-on-merge.yml` - rebase `develop` onto `main` after a push to `main`, or on a manual run from `main`
 
 ### Release and publishing
 
@@ -33,6 +43,20 @@ This folder contains the repository's GitHub Actions workflows for CI, releases,
 - Prefer reusable setup from [`../actions/`](../actions/README.md) instead of duplicating toolchain setup in every workflow.
 - Review permissions, triggers, and branch targeting whenever you change a workflow.
 - Keep workflow behavior aligned with repo standards from [`../instructions/`](../instructions/README.md).
+
+### Develop rebase synchronization
+
+[`sync-develop-on-merge.yml`](./sync-develop-on-merge.yml) uses the release bot App
+token to rebase `develop` onto the latest `main`, without adding a merge commit.
+Runs are serialized. An explicit force-with-lease checks the fetched `develop`
+SHA before pushing, so a concurrent update cannot be overwritten. Conflicts and
+rejected pushes fail the workflow; resolve them manually before retrying.
+
+Repository rules must explicitly permit the release bot's direct,
+non-fast-forward updates to `develop`. This workflow does not change those rules.
+Rebasing changes commit SHAs on `develop`; developers must reconcile local
+branches and open PRs with the rewritten history. Manual recovery runs must select
+`main`, and workflow changes must reach `main` before automatic runs use them.
 
 ### Maven Central bundle validation
 
