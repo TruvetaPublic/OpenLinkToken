@@ -116,6 +116,39 @@ Input → Normalize → Validate → Token Generation
 
 ---
 
+## Birth Month and Birth Day
+
+`BirthMonth` (alias `MonthOfBirth`) and `BirthDay` (alias `DayOfBirth`) hold the month and day-of-month components of a birth date as separate attributes.
+
+**Normalization:**
+
+- Trim surrounding whitespace
+- Zero-pad to exactly two digits
+
+**Validation Rules:**
+
+| Attribute    | Valid range | Accepted input                                            |
+| ------------ | ----------- | --------------------------------------------------------- |
+| `BirthMonth` | 01-12       | 1 or 2 ASCII digits, optionally zero-padded (`1` or `01`) |
+| `BirthDay`   | 01-31       | 1 or 2 ASCII digits, optionally zero-padded (`9` or `09`) |
+
+Values with signs, decimals, more than two digits (such as `001`), or non-ASCII digits or spaces are rejected rather than coerced. `BirthDay` is validated on its own and is not checked against a month or year, so `31` is valid regardless of month.
+
+**Examples:**
+
+| Attribute    | Input    | Normalized | Valid               |
+| ------------ | -------- | ---------- | ------------------- |
+| `BirthMonth` | `"1"`    | `"01"`     | ✓                   |
+| `BirthMonth` | `" 12 "` | `"12"`     | ✓                   |
+| `BirthMonth` | `"0"`    | —          | ✗ (out of range)    |
+| `BirthMonth` | `"13"`   | —          | ✗ (out of range)    |
+| `BirthDay`   | `"01"`   | `"01"`     | ✓                   |
+| `BirthDay`   | `"31"`   | `"31"`     | ✓                   |
+| `BirthDay`   | `"32"`   | —          | ✗ (out of range)    |
+| `BirthDay`   | `"001"`  | —          | ✗ (too many digits) |
+
+---
+
 ## Social Security Number (SSN)
 
 **Normalization:**
