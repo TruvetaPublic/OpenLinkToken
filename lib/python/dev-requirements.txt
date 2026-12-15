@@ -55,7 +55,7 @@ coverage==7.16.2 ; python_full_version < '3.11'
     # via pytest-cov
 coverage==7.18.0 ; python_full_version >= '3.11'
     # via pytest-cov
-cryptography==51.0.0
+cryptography==51.0.1
     # via jwcrypto
 csv2parquet==0.0.9
 debugpy==1.8.22
