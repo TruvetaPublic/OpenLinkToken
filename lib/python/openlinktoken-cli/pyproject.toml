@@ -18,7 +18,7 @@ dependencies = [
   "csv2parquet==0.0.9",
   "cryptography==51.0.0",
   "urllib3==2.8.0",
-  "jwcrypto==1.6.2",
+  "jwcrypto==1.6.3",
   "packaging==26.3",
   "installer==1.1.0",
 ]
@@ -27,7 +27,7 @@ dependencies = [
 olt = "openlinktoken_cli.main:main"
 
 [build-system]
-requires = ["setuptools==84.0.0", "wheel==0.48.0"]
+requires = ["setuptools==84.1.0", "wheel==0.48.0"]
 build-backend = "setuptools.build_meta"
 
 [tool.pytest.ini_options]
