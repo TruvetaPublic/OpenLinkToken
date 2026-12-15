@@ -59,7 +59,7 @@ The Python CLI emits fields like these:
 | `TotalRowsWithInvalidAttributes` | Number of distinct records with one or more invalid attributes    |
 | `InvalidAttributesByType`        | Counts of invalid attribute observations, keyed by attribute name |
 | `BlankTokensByRule`              | Counts of blank token outputs, keyed by active rule ID            |
-| `PopulationDistribution`         | Age, gender, and postal-geography counts for all input records    |
+| `PopulationDistribution`         | Age, gender, and postal-geography counts for valid input values   |
 
 The runtime fields vary by producer. The processing counters are populated by
 the CLI processing path. `PopulationDistribution` is written only for standard
@@ -95,21 +95,25 @@ count.
 
 ### Population distribution
 
-`PopulationDistribution` summarizes the composition of every input record sent
+`PopulationDistribution` summarizes the composition of the input records sent
 to standard tokenization, including records that do not produce valid tokens.
-It contains three independent distributions. Each distribution's counts sum to
-`TotalRows`; missing or invalid values are counted in an explicit `Unknown`
-bucket.
+It contains three independent distributions. Each record contributes to a
+distribution only when its value for that distribution is present and valid;
+missing or invalid values are not counted, so a distribution can sum to less
+than `TotalRows`.
 
-| Distribution | Buckets                                                                                                                                                                                                                                                                                                |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `Age`        | `0-9`, `10-19`, … `70-79`, `80+`, `Unknown`. Age is completed years on the run's UTC date, computed from `BirthDate`. Birth dates that fail `BirthDate` validation are `Unknown`. All buckets are always present.                                                                                      |
-| `Gender`     | Source `Sex`/`Gender` values with surrounding whitespace removed. Values are not normalized, so `M` and `Male` are separate categories. Empty values and the `None` sentinel are `Unknown`.                                                                                                            |
-| `Geography`  | Country (`US` or `CA`) mapped to the first character of the postal code: the first ZIP digit (leading zeroes preserved) or the uppercase first letter of a Canadian code. Codes in a US or Canadian format that fail validation are `Unknown` within that country; other values use country `Unknown`. |
+| Distribution | Buckets                                                                                                                                                                                                  |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Age`        | `0-9`, `10-19`, … `70-79`, `80+`. Age is completed years on the run's UTC date, computed from `BirthDate`. Birth dates that fail `BirthDate` validation are not counted. All buckets are always present. |
+| `Gender`     | Source `Sex`/`Gender` values with surrounding whitespace removed. Values are not normalized, so `M` and `Male` are separate categories. Empty values and the `None` sentinel are not counted.            |
+| `Geography`  | First character of a valid postal code: the first ZIP digit (leading zeroes preserved) or the uppercase first letter of a Canadian code. Invalid postal codes are not counted.                           |
 
 Validity follows the same `BirthDate` and `PostalCode` rules used for
 tokenization, so partial postal codes such as ZIP-3 values are counted by
-their first character. The distribution contains aggregate counts only, with
+their first character. Population counts reuse T1-T5 field validation and
+normalization results for each row; fields skipped by token rules are checked
+independently without changing token-error statistics.
+The distribution contains aggregate counts only, with
 no record-level values or identifiers, and does not suppress low-count
 buckets. Protect it like the rest of the metadata.
 
@@ -117,13 +121,10 @@ buckets. Protect it like the rest of the metadata.
 "PopulationDistribution": {
   "Age": {
     "0-9": 0, "10-19": 0, "20-29": 1, "30-39": 1, "40-49": 0,
-    "50-59": 0, "60-69": 0, "70-79": 0, "80+": 0, "Unknown": 1
+    "50-59": 0, "60-69": 0, "70-79": 0, "80+": 0
   },
-  "Gender": { "Female": 2, "Unknown": 1 },
-  "Geography": {
-    "CA": { "M": 1 },
-    "US": { "0": 1, "Unknown": 1 }
-  }
+  "Gender": { "Female": 2 },
+  "Geography": { "0": 1, "M": 1 }
 }
 ```
 

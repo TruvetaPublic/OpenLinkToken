@@ -27,7 +27,7 @@ The summary combines:
 - invalid-attribute counts (`InvalidAttributesByType`);
 - blank-token counts by rule (`BlankTokensByRule`); and
 - for standard tokenization, aggregate age, gender, and postal-geography
-  counts for every input record (`PopulationDistribution`).
+  counts of the valid input values (`PopulationDistribution`).
 
 Use the [Metadata Format reference](../reference/metadata-format.md) for the
 schema, file naming, and interpretation details.
