@@ -2,7 +2,7 @@
 #    uv export --project tools/interoperability/pyproject.toml --no-hashes --format requirements.txt --output-file tools/interoperability/requirements.txt
 cffi==2.1.1 ; platform_python_implementation != 'PyPy'
     # via cryptography
-cryptography==51.0.0
+cryptography==51.0.1
     # via jwcrypto
 jwcrypto==1.6.3
     # via openlinktoken-interoperability-requirements
