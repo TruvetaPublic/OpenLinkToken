@@ -499,7 +499,7 @@ class TestPersonAttributesProcessor:
             assert spies[field, "normalize"].call_count == 2
         distribution = summary.population_distribution
         assert sum(distribution["Age"].values()) == 2
-        assert distribution["Gender"] == {"F": 2, "Other": 1}
+        assert distribution["Gender"] == {"Female": 2}
         assert distribution["Geography"] == {"0": 1, "M": 1}
         assert summary.total_rows == 3
         assert summary.total_rows_with_invalid_attributes == 1

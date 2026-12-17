@@ -52,14 +52,25 @@ class TestPopulationDistribution:
         assert list(age) == AGE_BUCKETS
         assert age["20-29"] == 1
 
-    def test_gender_preserves_trimmed_source_categories(self):
-        rows = [{"Sex": "Male"}, {"Sex": " Male "}, {"Sex": "M"}, {"Sex": "female"}, {"Sex": "Other"}]
+    def test_gender_uses_sex_attribute_validation_and_normalization(self):
+        rows = [
+            {"Sex": "Male"},
+            {"Sex": " Male "},
+            {"Sex": "M"},
+            {"Sex": "m"},
+            {"Sex": "Female"},
+            {"Sex": "female"},
+            {"Sex": "F"},
+            {"Sex": "f"},
+            {"Sex": "Other"},
+            {"Sex": "MALE"},
+        ]
 
         gender = _distribution_for(rows)[PopulationDistribution.GENDER]
 
-        assert gender == {"M": 1, "Male": 2, "Other": 1, "female": 1}
+        assert gender == {"Female": 4, "Male": 4}
 
-    @pytest.mark.parametrize("sex", [None, "", "   ", "None"])
+    @pytest.mark.parametrize("sex", [None, "", "   ", "None", "Other", "MALE"])
     def test_missing_gender_is_not_counted(self, sex):
         row = {} if sex is None else {"Sex": sex}
 

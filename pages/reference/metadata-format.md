@@ -105,7 +105,7 @@ than `TotalRows`.
 | Distribution | Buckets                                                                                                                                                                                                  |
 | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `Age`        | `0-9`, `10-19`, … `70-79`, `80+`. Age is completed years on the run's UTC date, computed from `BirthDate`. Birth dates that fail `BirthDate` validation are not counted. All buckets are always present. |
-| `Gender`     | Source `Sex`/`Gender` values with surrounding whitespace removed. Values are not normalized, so `M` and `Male` are separate categories. Empty values and the `None` sentinel are not counted.            |
+| `Gender`     | Values valid under `SexAttribute`, normalized to `Male` or `Female`. Missing and invalid values are not counted.                                                                                         |
 | `Geography`  | First character of a valid postal code: the first ZIP digit (leading zeroes preserved) or the uppercase first letter of a Canadian code. Invalid postal codes are not counted.                           |
 
 Validity follows the same `BirthDate` and `PostalCode` rules used for
@@ -131,12 +131,8 @@ buckets. Protect it like the rest of the metadata.
     "80+": 13
   },
   "Gender": {
-    "Female": 43,
-    "M": 1,
-    "Male": 57,
-    "f": 1,
-    "female": 2,
-    "m": 1
+    "Female": 46,
+    "Male": 59
   },
   "Geography": {
     "0": 10,

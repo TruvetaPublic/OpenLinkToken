@@ -34,12 +34,8 @@
       "80+": 13
     },
     "Gender": {
-      "Female": 43,
-      "M": 1,
-      "Male": 57,
-      "f": 1,
-      "female": 2,
-      "m": 1
+      "Female": 46,
+      "Male": 59
     },
     "Geography": {
       "0": 10,

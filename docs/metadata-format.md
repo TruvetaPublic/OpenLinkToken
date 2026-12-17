@@ -35,8 +35,8 @@ checked for population counts without changing token-error statistics.
 
 - `Age`: completed years on the run's UTC date, computed from a valid
   `BirthDate`, in the buckets `0-9` through `70-79` and `80+`.
-- `Gender`: trimmed source `Sex`/`Gender` values, without normalization. Empty
-  values and the `None` sentinel are not counted.
+- `Gender`: values valid under `SexAttribute`, normalized to `Male` or `Female`.
+  Missing and invalid values are not counted.
 - `Geography`: the first character of a valid postal code, preserving ZIP
   leading zeroes and uppercasing Canadian letters.
 

@@ -25,8 +25,6 @@ class PopulationDistribution:
     GENDER = "Gender"
     GEOGRAPHY = "Geography"
 
-    # Upstream data pipelines may use the literal "None" as a missing-value sentinel.
-    _MISSING_SENTINEL = "None"
     _AGE_BUCKET_WIDTH = 10
     _OPEN_ENDED_AGE = 80
     AGE_BUCKETS: Tuple[str, ...] = (
@@ -56,6 +54,9 @@ class PopulationDistribution:
         self._postal_code_attribute = (
             field_registry.get_attribute(PostalCodeAttribute.NAME) if field_registry else None
         ) or PostalCodeAttribute()
+        self._sex_attribute = (
+            field_registry.get_attribute(SexAttribute.NAME) if field_registry else None
+        ) or SexAttribute()
         self._age_counts: Counter = Counter()
         self._gender_counts: Counter = Counter()
         self._geography_counts: Counter = Counter()
@@ -70,7 +71,7 @@ class PopulationDistribution:
         result = result if result is not None else TokenGeneratorResult()
         buckets = (
             (self._age_counts, self._age_bucket(row.get(BirthDateAttribute.NAME), result)),
-            (self._gender_counts, self._gender_category(row.get(SexAttribute.NAME))),
+            (self._gender_counts, self._gender_category(row.get(SexAttribute.NAME), result)),
             (self._geography_counts, self._geography_bucket(row.get(PostalCodeAttribute.NAME), result)),
         )
         for counts, bucket in buckets:
@@ -118,19 +119,20 @@ class PopulationDistribution:
         start = age - age % self._AGE_BUCKET_WIDTH
         return f"{start}-{start + self._AGE_BUCKET_WIDTH - 1}"
 
-    def _gender_category(self, gender: Optional[str]) -> Optional[str]:
-        """Return the source gender category with surrounding whitespace removed.
+    def _gender_category(self, gender: Optional[str], result: TokenGeneratorResult) -> Optional[str]:
+        """Return the normalized valid source gender category.
 
         Args:
             gender: Raw gender value.
+            result: Cached field results for this row.
 
         Returns:
-            The trimmed source value, or ``None`` when the value is missing.
+            ``Male`` or ``Female``, or ``None`` when the value is missing or invalid.
         """
-        category = gender.strip() if gender else ""
-        if not category or category == self._MISSING_SENTINEL:
+        if not gender:
             return None
-        return category
+        valid, normalized = result.validate_and_normalize(SexAttribute.NAME, self._sex_attribute, gender)
+        return normalized if valid else None
 
     def _geography_bucket(self, postal_code: Optional[str], result: TokenGeneratorResult) -> Optional[str]:
         """Return the first character of a valid US ZIP or Canadian postal code.
