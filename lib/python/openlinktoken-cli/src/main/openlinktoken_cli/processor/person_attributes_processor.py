@@ -21,6 +21,7 @@ from openlinktoken.tokentransformer.jwe_match_token_formatter import JweMatchTok
 from openlinktoken.tokentransformer.token_transformer import TokenTransformer
 from openlinktoken_cli.io.person_attributes_reader import PersonAttributesReader
 from openlinktoken_cli.io.person_attributes_writer import PersonAttributesWriter
+from openlinktoken_cli.processor.population_distribution import PopulationDistribution
 from openlinktoken_cli.processor.token_constants import TokenConstants
 from openlinktoken_cli.util.record_id_hasher import RecordIdHasher
 
@@ -44,6 +45,7 @@ class PersonAttributesProcessingSummary:
     total_rows_with_invalid_attributes: int
     invalid_attributes_by_type: Dict[str, int]
     blank_tokens_by_rule: Dict[str, int]
+    population_distribution: Optional[Dict[str, Any]] = None
 
 
 class PersonAttributesProcessor:
@@ -61,6 +63,7 @@ class PersonAttributesProcessor:
     TOTAL_ROWS_WITH_INVALID_ATTRIBUTES = "TotalRowsWithInvalidAttributes"
     INVALID_ATTRIBUTES_BY_TYPE = "InvalidAttributesByType"
     BLANK_TOKENS_BY_RULE_KEY = "BlankTokensByRule"
+    POPULATION_DISTRIBUTION = "PopulationDistribution"
 
     def __init__(self):
         """Initialize a processor instance without storing instance state.
@@ -205,6 +208,14 @@ class PersonAttributesProcessor:
             crypto_suite,
         )
 
+        # Population distributions describe the standard T1-T5 input population only;
+        # config-driven (custom) token definitions are excluded.
+        population_distribution = (
+            PopulationDistribution(field_registry=token_generator.field_registry)
+            if isinstance(token_definition, TokenDefinition)
+            else None
+        )
+
         try:
             row_counter, total_invalid_rows = PersonAttributesProcessor._process_rows(
                 reader,
@@ -217,6 +228,7 @@ class PersonAttributesProcessor:
                 jwe_formatters,
                 hash_record_ids,
                 progress_callback,
+                population_distribution,
             )
 
         except Exception as error:
@@ -238,6 +250,8 @@ class PersonAttributesProcessor:
         total_blank_tokens = sum(blank_tokens_by_rule_count.values())
         logger.info(f"Total blank tokens generated: {total_blank_tokens:,}")
 
+        population_metadata = population_distribution.to_metadata() if population_distribution else None
+
         # Update metadata if provided
         if metadata_map is not None:
             metadata_map[PersonAttributesProcessor.TOTAL_ROWS] = row_counter
@@ -249,12 +263,15 @@ class PersonAttributesProcessor:
             metadata_map[PersonAttributesProcessor.BLANK_TOKENS_BY_RULE_KEY] = dict(
                 sorted(blank_tokens_by_rule_count.items())
             )
+            if population_metadata is not None:
+                metadata_map[PersonAttributesProcessor.POPULATION_DISTRIBUTION] = population_metadata
 
         return PersonAttributesProcessingSummary(
             total_rows=row_counter,
             total_rows_with_invalid_attributes=total_invalid_rows,
             invalid_attributes_by_type=dict(sorted(invalid_attribute_count.items())),
             blank_tokens_by_rule=dict(sorted(blank_tokens_by_rule_count.items())),
+            population_distribution=population_metadata,
         )
 
     @staticmethod
@@ -379,6 +396,7 @@ class PersonAttributesProcessor:
         jwe_formatters: Dict[str, JweMatchTokenFormatter],
         hash_record_ids: bool = False,
         progress_callback=None,
+        population_distribution: Optional[PopulationDistribution] = None,
     ) -> Tuple[int, int]:
         """
         Process rows with either batched or standard token generation based on ML1 configuration.
@@ -394,6 +412,7 @@ class PersonAttributesProcessor:
             jwe_formatters: Mapping from token rule identifiers to the JWE formatters used to wrap tokens.
             hash_record_ids: Whether record identifiers should be hashed in the output.
             progress_callback: Callback invoked with updates as processing advances.
+            population_distribution: Optional collector sharing each row's field results.
 
         Returns:
             Processed rows with either batched or standard token generation based on ML1 configuration.
@@ -410,6 +429,7 @@ class PersonAttributesProcessor:
                 jwe_formatters,
                 hash_record_ids,
                 progress_callback,
+                population_distribution,
             )
         return PersonAttributesProcessor._process_rows_without_batched_ml1(
             reader,
@@ -422,6 +442,7 @@ class PersonAttributesProcessor:
             jwe_formatters,
             hash_record_ids,
             progress_callback,
+            population_distribution,
         )
 
     @staticmethod
@@ -436,6 +457,7 @@ class PersonAttributesProcessor:
         jwe_formatters: Dict[str, JweMatchTokenFormatter],
         hash_record_ids: bool = False,
         progress_callback=None,
+        population_distribution: Optional[PopulationDistribution] = None,
     ) -> Tuple[int, int]:
         """
         Process rows in standard per-row token generation mode.
@@ -451,6 +473,7 @@ class PersonAttributesProcessor:
             jwe_formatters: Mapping from token rule identifiers to the JWE formatters used to wrap tokens.
             hash_record_ids: Whether record identifiers should be hashed in the output.
             progress_callback: Callback invoked with updates as processing advances.
+            population_distribution: Optional collector sharing each row's field results.
 
         Returns:
             Processed rows in standard per-row token generation mode.
@@ -461,6 +484,8 @@ class PersonAttributesProcessor:
         for row in reader:
             row_counter += 1
             token_generator_result = token_generator.get_all_tokens_via_field_id(row)
+            if population_distribution is not None:
+                population_distribution.add(row, token_generator_result)
             if PersonAttributesProcessor._keep_track_of_invalid_attributes(
                 token_generator_result,
                 row_counter,
@@ -504,6 +529,7 @@ class PersonAttributesProcessor:
         jwe_formatters: Dict[str, JweMatchTokenFormatter],
         hash_record_ids: bool = False,
         progress_callback=None,
+        population_distribution: Optional[PopulationDistribution] = None,
     ) -> Tuple[int, int]:
         """
         Process rows using batched ML1 ONNX inference while retaining streaming output behavior.
@@ -519,6 +545,7 @@ class PersonAttributesProcessor:
             jwe_formatters: Mapping from token rule identifiers to the JWE formatters used to wrap tokens.
             hash_record_ids: Whether record identifiers should be hashed in the output.
             progress_callback: Callback invoked with updates as processing advances.
+            population_distribution: Optional collector sharing each row's field results.
 
         Returns:
             Processed rows using batched ML1 ONNX inference while retaining streaming output behavior.
@@ -532,6 +559,8 @@ class PersonAttributesProcessor:
         for row in reader:
             row_counter += 1
             token_generator_result = token_generator.generate_tokens_excluding_via_field_id(row, {"ML1"})
+            if population_distribution is not None:
+                population_distribution.add(row, token_generator_result)
             pending_rows.append(
                 _PendingRow(
                     row=row,
