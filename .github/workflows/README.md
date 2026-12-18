@@ -8,6 +8,7 @@ This folder contains the repository's GitHub Actions workflows for CI, releases,
   - [Documentation and repository maintenance](#documentation-and-repository-maintenance)
 - [Editing guidance](#editing-guidance)
   - [Develop rebase synchronization](#develop-rebase-synchronization)
+  - [Dependabot requirements regeneration](#dependabot-requirements-regeneration)
   - [Maven Central bundle validation](#maven-central-bundle-validation)
 - [Related files](#related-files)
 
@@ -57,6 +58,20 @@ non-fast-forward updates to `develop`. This workflow does not change those rules
 Rebasing changes commit SHAs on `develop`; developers must reconcile local
 branches and open PRs with the rewritten history. Manual recovery runs must select
 `main`, and workflow changes must reach `main` before automatic runs use them.
+
+### Dependabot requirements regeneration
+
+[`dependabot-requirements-workflow.yml`](./dependabot-requirements-workflow.yml)
+uses the root `dev` dependency group as the canonical source for shared
+cryptography, jwcrypto, pycryptodome, notebook, and pytest pins. It synchronizes
+the four workspace package manifests before resolving and exporting requirements,
+and includes those exact manifests in the generated-file allowlist.
+
+The workflow retains its separate unprivileged regeneration and privileged apply
+jobs. Public repositories must have an administrator-approved Actions policy
+permitting `pull_request_target`; otherwise GitHub rejects the run before any job
+starts. Do not change triggers to bypass that policy. The Python 3.12 CI job runs the
+regression tests in [`../../tools/test_dependabot_requirements.py`](../../tools/test_dependabot_requirements.py).
 
 ### Maven Central bundle validation
 

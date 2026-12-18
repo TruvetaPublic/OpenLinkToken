@@ -133,6 +133,10 @@ jobs:
         run: |
           PYTHONPATH=lib/python/openlinktoken/src/main pytest lib/python/openlinktoken/src/test --junitxml=lib/python/openlinktoken/test-results-${{ matrix.python-version }}.xml --cov=lib/python/openlinktoken/src/main --cov-report=xml:lib/python/openlinktoken/coverage.xml --cov-report=html:lib/python/openlinktoken/htmlcov
 
+      - name: Test dependency regeneration workflow
+        if: matrix.python-version == '3.12'
+        run: pytest tools/test_dependabot_requirements.py -q
+
       - name: Upload Python coverage artifact
         uses: actions/upload-artifact@v7
         with:

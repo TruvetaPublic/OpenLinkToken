@@ -11,8 +11,8 @@ dynamic = [
 ]
 dependencies = [
   "cryptography==51.0.1",
-  "jwcrypto==1.6.2",
-  "pycryptodome==4.6.0",
+  "jwcrypto==1.6.3",
+  "pycryptodome==4.7.0",
   "PyYAML==6.0.3",
 ]
 
