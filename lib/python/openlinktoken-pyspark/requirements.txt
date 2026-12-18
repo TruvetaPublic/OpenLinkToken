@@ -2,7 +2,7 @@
 #    uv export --package openlinktoken-pyspark --no-dev --no-hashes --no-emit-workspace --output-file lib/python/openlinktoken-pyspark/requirements.txt
 cffi==2.1.1 ; platform_python_implementation != 'PyPy'
     # via cryptography
-cryptography==51.0.1
+cryptography==50.0.2
     # via
     #   jwcrypto
     #   openlinktoken
