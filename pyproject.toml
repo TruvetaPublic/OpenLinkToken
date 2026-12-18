@@ -1,7 +1,8 @@
 [project]
 name = "openlinktoken-workspace"
 version = "0.0.0"
-requires-python = ">=3.10"
+# ONNX Runtime does not provide Python 3.15 wheels yet.
+requires-python = ">=3.10,<3.15"
 dependencies = []
 
 [tool.uv]
