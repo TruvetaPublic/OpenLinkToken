@@ -12,7 +12,7 @@ coloredlogs==15.0.1 ; python_full_version < '3.11'
     # via
     #   onnxruntime
     #   onnxruntime-gpu
-cryptography==50.0.2
+cryptography==51.0.1
     # via
     #   jwcrypto
     #   openlinktoken
