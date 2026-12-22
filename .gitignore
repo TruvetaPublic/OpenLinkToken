@@ -89,8 +89,6 @@ demos/pprl-superhero-example/datasets/
 .venv
 .ruff_cache/
 *.exchange.json
-uv.lock
-!tools/interoperability/uv.lock
 apm.lock
 apm.lock.yaml
 test-output.xml

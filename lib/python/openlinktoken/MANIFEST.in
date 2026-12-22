@@ -1,7 +1,3 @@
-# Include requirements files (must be in same directory as setup.py)
-include requirements.txt
-include dev-requirements.txt
-
 # Include root README and LICENSE (relative to this file)
 include ../../../README.md
 include ../../../LICENSE

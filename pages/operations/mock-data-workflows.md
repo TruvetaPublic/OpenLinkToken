@@ -157,17 +157,11 @@ Pre-generated sample files are available in [resources/](https://github.com/Truv
 
 ## Requirements
 
-The mock data generator requires:
+The mock data generator uses the root project's `tools` dependency group:
 
 ```bash
-uv pip install faker
-```
-
-Or install from the tools requirements:
-
-```bash
-cd tools
-uv pip install -r requirements.txt
+cd /path/to/OpenLinkToken
+uv sync --no-dev --group tools
 ```
 
 ---

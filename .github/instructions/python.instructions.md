@@ -5,6 +5,20 @@ applyTo: "**/*.py"
 
 # Python Coding Conventions
 
+## Contents
+
+- [Repo-Specific Runtime Rules](#repo-specific-runtime-rules)
+- [Python Instructions](#python-instructions)
+- [General Instructions](#general-instructions)
+- [Code Style and Formatting](#code-style-and-formatting)
+  - [PySpark Import Rules (Critical)](#pyspark-import-rules-critical)
+  - [PySpark Method Chaining Indentation](#pyspark-method-chaining-indentation)
+- [Testing](#testing)
+  - [Running Tests](#running-tests)
+  - [Installing Dependencies](#installing-dependencies)
+  - [Test Guidelines](#test-guidelines)
+- [Example of Proper Documentation](#example-of-proper-documentation)
+
 ## Repo-Specific Runtime Rules
 
 - Use the shared Python virtual environment at `/home/vscode/.local/share/openlinktoken/.venv`.
@@ -88,8 +102,9 @@ cd lib/python/openlinktoken-cli && pytest
 
 ```bash
 source /home/vscode/.local/share/openlinktoken/.venv/bin/activate
-cd lib/python/openlinktoken && uv pip install -r requirements.txt -r dev-requirements.txt
-cd lib/python/openlinktoken-cli && uv pip install -r requirements.txt -r dev-requirements.txt
+cd /path/to/OpenLinkToken
+uv sync --default-index https://pypi.org/simple --group dev --no-install-workspace
+uv sync --default-index https://pypi.org/simple --package openlinktoken-cli --no-default-groups --inexact
 ```
 
 ### Test Guidelines

@@ -96,7 +96,7 @@ jobs:
 
       - name: Install build dependencies
         run: |
-          uv sync --all-packages
+          uv sync --default-index https://pypi.org/simple --all-packages --locked
 
       - name: Build CLI binary
         shell: bash

@@ -61,21 +61,16 @@ jobs:
 
       - name: Install dependencies and run tests
         run: |
-          # Install core package in editable mode for testing
-          uv pip install --break-system-packages --system -e lib/python/openlinktoken/
-          # Install core-ai in editable mode for its focused tests
-          uv pip install --break-system-packages --system -e lib/python/openlinktoken-core-ai/
-          # Install requirements for everything including testing tools
-          uv pip install --break-system-packages --system -r lib/python/openlinktoken/requirements.txt \
-            pytest pytest-cov ruff
+          uv sync --default-index https://pypi.org/simple --group dev --no-install-workspace --locked
+          uv sync --default-index https://pypi.org/simple --package openlinktoken-core-ai --extra test --no-default-groups --inexact --locked
 
           # Run tests for core package
           cd lib/python/openlinktoken
-          PYTHONPATH=src/main pytest src/test --junitxml=../test-results.xml --cov=src/main --cov-report=xml:coverage.xml
+          PYTHONPATH=src/main uv run --no-sync --package openlinktoken pytest src/test --junitxml=../test-results.xml --cov=src/main --cov-report=xml:coverage.xml
 
           # Run tests for core-ai without invoking the large model
           cd ../openlinktoken-core-ai
-          PYTHONPATH=src/main:../openlinktoken/src/main pytest src/test
+          PYTHONPATH=src/main:../openlinktoken/src/main uv run --no-sync --package openlinktoken-core-ai pytest src/test
 
       - name: Build distributions
         run: |

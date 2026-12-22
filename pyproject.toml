@@ -33,13 +33,16 @@ dev = [
    "jupyter==1.1.1",
    "notebook==7.6.6",
    "ipykernel==7.3.0",
-   "prek==0.6.1",
+   { include-group = "pre-commit" },
    "autoflake==2.4.0",
    "pyinstaller==6.22.3",
 ]
 tools = [
     "faker==40.69.0",
     "pycryptodome==4.7.0",
+]
+pre-commit = [
+   "prek==0.6.1",
 ]
 [tool.ruff]
 line-length = 120
