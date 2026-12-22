@@ -30,7 +30,7 @@ packaging
 
 ## Manage dependencies in pyproject.toml
 
-Keep runtime dependencies in each package's `pyproject.toml` and shared development/tooling dependencies in the workspace dependency groups. Do not add or regenerate `requirements.txt` or `dev-requirements.txt` exports. Sync shared groups with `uv sync --default-index https://pypi.org/simple --group <group> --no-install-workspace`, then sync a selected package and its extras with `uv sync --default-index https://pypi.org/simple --package <package> --no-default-groups --inexact`. The second command preserves the dependencies installed by the first.
+Keep runtime dependencies in each package's `pyproject.toml` and shared development/tooling dependencies in the workspace dependency groups. Sync shared groups with `uv sync --default-index https://pypi.org/simple --group <group> --no-install-workspace`, then sync a selected package and its extras with `uv sync --default-index https://pypi.org/simple --package <package> --no-default-groups --inexact`. The second command preserves the dependencies installed by the first.
 
 After changing dependency metadata, run `uv lock --default-index https://pypi.org/simple` to verify the workspace resolves across supported Python versions. The explicit index prevents environment-specific mirrors from entering the committed lockfile. For the standalone interoperability project, run `uv lock --project tools/interoperability/pyproject.toml`.
 
