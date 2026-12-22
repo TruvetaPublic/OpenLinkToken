@@ -240,6 +240,7 @@ For contributing to Open Link Token:
 ```bash
 cd /path/to/OpenLinkToken
 uv sync --all-packages --dev
+uv sync --package openlinktoken-pyspark --extra spark40 --no-default-groups --inexact
 
 # Run tests
 pytest

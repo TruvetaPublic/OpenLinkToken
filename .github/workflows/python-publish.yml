@@ -61,8 +61,8 @@ jobs:
 
       - name: Install dependencies and run tests
         run: |
-          uv sync --group dev --no-install-workspace
-          uv sync --package openlinktoken-core-ai --extra test --no-default-groups --inexact
+          uv sync --group dev --no-install-workspace --locked
+          uv sync --package openlinktoken-core-ai --extra test --no-default-groups --inexact --locked
 
           # Run tests for core package
           cd lib/python/openlinktoken

@@ -493,6 +493,8 @@ result_df = (
 **Verification:**
 
 ```bash
+uv sync --package openlinktoken-pyspark --extra spark40 --no-default-groups --inexact
+
 # Run tests with coverage
 cd lib/python/openlinktoken && pytest --cov=openlinktoken --cov-report=term
 
