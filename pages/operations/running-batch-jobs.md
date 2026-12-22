@@ -57,9 +57,9 @@ olt <subcommand> [OPTIONS]
 ### CLI Example
 
 ```bash
-cd lib/python/openlinktoken-cli
-source ../../.venv/bin/activate
-uv pip install -r requirements.txt -e . -e ../openlinktoken
+cd /path/to/OpenLinkToken
+uv sync --package openlinktoken-cli --no-dev
+source .venv/bin/activate
 
 olt package \
   -i ../../../resources/sample.csv \

@@ -47,13 +47,8 @@ source .venv/bin/activate
 ## Install Dependencies
 
 ```bash
-# Install core library
-cd lib/python/openlinktoken
-uv pip install -r requirements.txt -e .
-
-# Install CLI
-cd ../openlinktoken-cli
-uv pip install -r requirements.txt -e .
+cd /path/to/OpenLinkToken
+uv sync --package openlinktoken-cli --no-dev
 ```
 
 ## Run Token Generation
@@ -176,9 +171,10 @@ output.
 Open Link Token guarantees that Java and Python produce **identical tokens** for the same input. This is verified by interoperability tests:
 
 ```bash
-cd tools/interoperability
-uv pip install -r requirements.txt
-python multi_language_interoperability_test.py
+cd /path/to/OpenLinkToken
+uv sync --no-dev --group tools --no-install-workspace
+uv sync --package openlinktoken-cli --no-default-groups --inexact
+uv run --no-sync python tools/interoperability/multi_language_interoperability_test.py
 ```
 
 The test:
@@ -193,8 +189,8 @@ The test:
 For distributed processing on Spark or Databricks:
 
 ```bash
-cd lib/python/openlinktoken-pyspark
-uv pip install -r requirements.txt -e .
+cd /path/to/OpenLinkToken
+uv sync --package openlinktoken-pyspark --extra spark40 --no-dev
 ```
 
 See [Spark or Databricks](../operations/spark-or-databricks.md) for usage.
@@ -242,8 +238,8 @@ uv pip install -e .
 For contributing to Open Link Token:
 
 ```bash
-# Install development dependencies
-uv pip install -r dev-requirements.txt
+cd /path/to/OpenLinkToken
+uv sync --all-packages --dev
 
 # Run tests
 pytest

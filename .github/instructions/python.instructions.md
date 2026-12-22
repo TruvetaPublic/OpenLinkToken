@@ -88,8 +88,9 @@ cd lib/python/openlinktoken-cli && pytest
 
 ```bash
 source /home/vscode/.local/share/openlinktoken/.venv/bin/activate
-cd lib/python/openlinktoken && uv pip install -r requirements.txt -r dev-requirements.txt
-cd lib/python/openlinktoken-cli && uv pip install -r requirements.txt -r dev-requirements.txt
+cd /path/to/OpenLinkToken
+uv sync --group dev --no-install-workspace
+uv sync --package openlinktoken-cli --no-default-groups --inexact
 ```
 
 ### Test Guidelines

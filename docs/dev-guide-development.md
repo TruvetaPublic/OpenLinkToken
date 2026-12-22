@@ -182,16 +182,10 @@ uv venv .venv
 source .venv/bin/activate
 ```
 
-Install dependencies:
+Install all Python workspace packages and development dependencies from the repository root:
 
 ```shell
-# Core library
-cd lib/python/openlinktoken
-uv pip install -r requirements.txt -r dev-requirements.txt
-
-# For CLI support, also install openlinktoken-cli
-cd ../openlinktoken-cli
-uv pip install -r requirements.txt -r dev-requirements.txt
+uv sync --all-packages --dev
 ```
 
 Editable install for local development:
@@ -348,8 +342,8 @@ Prerequisites:
 Install (from repo root):
 
 ```shell
-uv pip install -r lib/python/openlinktoken-pyspark/requirements.txt -r lib/python/openlinktoken-pyspark/dev-requirements.txt
-uv pip install -e lib/python/openlinktoken -e lib/python/openlinktoken-pyspark
+uv sync --group dev --no-install-workspace
+uv sync --package openlinktoken-pyspark --extra spark40 --no-default-groups --inexact
 ```
 
 Basic Usage:

@@ -31,8 +31,8 @@ This guide outlines how to contribute code, documentation, and bug reports to Op
    uv venv .venv
    source .venv/bin/activate  # Linux/Mac
    # or .venv\Scripts\activate on Windows
-   uv pip install -r lib/python/openlinktoken/requirements.txt
-   uv pip install -r lib/python/openlinktoken/dev-requirements.txt
+   uv sync --group dev --no-install-workspace
+   uv sync --package openlinktoken-cli --no-default-groups --inexact
    ```
 4. **Build Java components**:
    ```bash

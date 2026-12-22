@@ -9,7 +9,7 @@ Keep repository-specific completion steps consistent.
 
 ## Pin exact versions of all dependencies
 
-When adding or updating packages in `requirements.txt`, `setup.py` `install_requires`/`extras_require`, or `pyproject.toml` dependency lists, always use exact version pins (`==`) rather than ranges or unpinned names.
+When adding or updating packages in `setup.py` `install_requires`/`extras_require` or `pyproject.toml` dependency lists, always use exact version pins (`==`) rather than ranges or unpinned names.
 
 ```text
 # Good — reproducible, no surprise upgrades
@@ -23,11 +23,11 @@ packaging
 
 **Exception:** Use a minimum-version bound (`>=X.Y`) only when a strict pin would create a cross-package conflict within the same uv workspace (e.g., a shared transitive dependency like `packaging` that is also constrained by a dev tool). Document the reason inline when you do.
 
-## Generate requirements exports from project metadata
+## Manage dependencies in pyproject.toml
 
-When a project uses `pyproject.toml`, keep it as the dependency source of truth. Update dependencies there, run `uv lock`, and regenerate `requirements.txt` with `uv export`; do not hand-edit generated requirements files. If an export loses required Python or platform markers, fix the project metadata or export configuration and regenerate the file instead of patching the output.
+Keep runtime dependencies in each package's `pyproject.toml` and shared development/tooling dependencies in the workspace dependency groups. Do not add or regenerate `requirements.txt` or `dev-requirements.txt` exports. Sync shared groups with `uv sync --group <group> --no-install-workspace`, then sync a selected package and its extras with `uv sync --package <package> --no-default-groups --inexact`. The second command preserves the dependencies installed by the first.
 
-After changing any dependency file, run `uv lock` to verify the full workspace resolves without conflicts across all supported Python versions.
+After changing dependency metadata, run `uv lock` to verify the workspace resolves across supported Python versions. For the standalone interoperability project, run `uv lock --project tools/interoperability/pyproject.toml`.
 
 ## Run prek after edits
 
