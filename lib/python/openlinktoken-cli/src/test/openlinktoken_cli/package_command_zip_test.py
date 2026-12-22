@@ -31,6 +31,7 @@ EXPECTED_METADATA_KEYS = {
     "TotalRowsWithInvalidAttributes",
     "InvalidAttributesByType",
     "BlankTokensByRule",
+    "PopulationDistribution",
 }
 
 

@@ -17,10 +17,11 @@ The `package` and `tokenize` commands write metadata:
 `package` ZIP archives also contain the exchange configuration. The `encrypt`
 and `decrypt` commands do not write metadata.
 
-The current CLI metadata does not include raw person data, timestamps, user
-identity, input/output paths, or secret hashes. Library callers can add their
-own fields, so protect metadata according to the same operational policy as
-the associated token output.
+The current CLI metadata does not include record-level person data,
+timestamps, user identity, input/output paths, or secret hashes. Standard
+tokenization runs include aggregate population counts. Library callers can add
+their own fields, so protect metadata according to the same operational policy
+as the associated token output.
 
 ## Schema
 
@@ -58,9 +59,11 @@ The Python CLI emits fields like these:
 | `TotalRowsWithInvalidAttributes` | Number of distinct records with one or more invalid attributes    |
 | `InvalidAttributesByType`        | Counts of invalid attribute observations, keyed by attribute name |
 | `BlankTokensByRule`              | Counts of blank token outputs, keyed by active rule ID            |
+| `PopulationDistribution`         | Age, gender, and postal-geography counts for valid input values   |
 
 The runtime fields vary by producer. The processing counters are populated by
-the CLI processing path.
+the CLI processing path. `PopulationDistribution` is written only for standard
+tokenization; runs that use a custom `--config` tokenization file omit it.
 
 ## Interpreting the counters
 
@@ -89,6 +92,66 @@ entries. Rule IDs may be built-in (`T1`–`T5`), optional (`ML1`), or custom.
 Disabling ML1 inferencing stops ML1 generation. If an ML1 definition is still
 registered by the installed provider, its metadata key may remain with a zero
 count.
+
+### Population distribution
+
+`PopulationDistribution` summarizes the composition of the input records sent
+to standard tokenization, including records that do not produce valid tokens.
+It contains three independent distributions. Each record contributes to a
+distribution only when its value for that distribution is present and valid;
+missing or invalid values are not counted, so a distribution can sum to less
+than `TotalRows`.
+
+| Distribution | Buckets                                                                                                                                                                                                  |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Age`        | `0-9`, `10-19`, … `70-79`, `80+`. Age is completed years on the run's UTC date, computed from `BirthDate`. Birth dates that fail `BirthDate` validation are not counted. All buckets are always present. |
+| `Gender`     | Values valid under `SexAttribute`, normalized to `Male` or `Female`. Missing and invalid values are not counted.                                                                                         |
+| `Geography`  | First character of a valid postal code: the first ZIP digit (leading zeroes preserved) or the uppercase first letter of a Canadian code. Invalid postal codes are not counted.                           |
+
+Validity follows the same `BirthDate` and `PostalCode` rules used for
+tokenization, so partial postal codes such as ZIP-3 values are counted by
+their first character. Population counts reuse T1-T5 field validation and
+normalization results for each row; fields skipped by token rules are checked
+independently without changing token-error statistics.
+The distribution contains aggregate counts only, with
+no record-level values or identifiers, and does not suppress low-count
+buckets. Protect it like the rest of the metadata.
+
+```json
+"PopulationDistribution": {
+  "Age": {
+    "0-9": 6,
+    "10-19": 9,
+    "20-29": 11,
+    "30-39": 19,
+    "40-49": 14,
+    "50-59": 10,
+    "60-69": 9,
+    "70-79": 11,
+    "80+": 13
+  },
+  "Gender": {
+    "Female": 46,
+    "Male": 59
+  },
+  "Geography": {
+    "0": 10,
+    "1": 11,
+    "2": 9,
+    "3": 8,
+    "4": 12,
+    "5": 9,
+    "6": 8,
+    "7": 7,
+    "8": 14,
+    "9": 11,
+    "H": 1,
+    "K": 1,
+    "M": 1,
+    "T": 1
+  }
+}
+```
 
 ## Example
 

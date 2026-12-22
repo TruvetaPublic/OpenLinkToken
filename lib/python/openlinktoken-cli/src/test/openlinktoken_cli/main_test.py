@@ -143,6 +143,7 @@ class TestOpenLinkTokenCommand:
             "TotalRowsWithInvalidAttributes",
             "InvalidAttributesByType",
             "BlankTokensByRule",
+            "PopulationDistribution",
         }
 
     def test_package_command_csv_to_parquet(self, temp_dir):
