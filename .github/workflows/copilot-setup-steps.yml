@@ -36,7 +36,7 @@ jobs:
 
       - name: Install prek
         run: |
-          uv sync --group dev --no-install-workspace --locked
+          uv sync --default-index https://pypi.org/simple --group pre-commit --no-default-groups --no-install-workspace --locked
           uv run --no-sync prek install
 
       - name: Install and run apm

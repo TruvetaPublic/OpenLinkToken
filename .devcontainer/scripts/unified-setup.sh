@@ -122,8 +122,8 @@ step_activate_venv() {
 # Sync the workspace and Spark 4.0 extra from REPO_ROOT; accepts no arguments and returns the last sync status.
 sync_python_environment() {
   cd "$REPO_ROOT"
-  uv sync --all-packages --dev --locked
-  uv sync --package openlinktoken-pyspark --extra spark40 --no-default-groups --inexact --locked
+  uv sync --default-index https://pypi.org/simple --all-packages --dev --locked
+  uv sync --default-index https://pypi.org/simple --package openlinktoken-pyspark --extra spark40 --no-default-groups --inexact --locked
 }
 
 step_install_packages() {

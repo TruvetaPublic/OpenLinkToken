@@ -123,8 +123,8 @@ jobs:
 
       - name: Install Python dependencies
         run: |
-          uv sync --group dev --no-install-workspace --locked
-          uv sync --package openlinktoken --no-default-groups --inexact --locked
+          uv sync --default-index https://pypi.org/simple --group dev --no-install-workspace --locked
+          uv sync --default-index https://pypi.org/simple --package openlinktoken --no-default-groups --inexact --locked
 
       - name: Lint with ruff
         run: |
@@ -192,7 +192,7 @@ jobs:
 
       - name: Install Python Core-AI dependencies
         run: |
-          uv sync --all-packages --locked
+          uv sync --default-index https://pypi.org/simple --all-packages --locked
 
       - name: Lint Core-AI with ruff
         run: |
@@ -258,8 +258,8 @@ jobs:
 
       - name: Install Python CLI dependencies
         run: |
-          uv sync --group dev --no-install-workspace --locked
-          uv sync --package openlinktoken-cli --no-default-groups --inexact --locked
+          uv sync --default-index https://pypi.org/simple --group dev --no-install-workspace --locked
+          uv sync --default-index https://pypi.org/simple --package openlinktoken-cli --no-default-groups --inexact --locked
 
       - name: Lint CLI with ruff
         run: |
@@ -374,7 +374,7 @@ jobs:
 
       - name: Install build dependencies
         run: |
-          uv sync --all-packages --locked
+          uv sync --default-index https://pypi.org/simple --all-packages --locked
 
       - name: Test standalone extension smoke manifest
         run: |
@@ -493,15 +493,15 @@ jobs:
 
       - name: Install PySpark bridge dependencies (Spark ${{ matrix.spark-version }})
         run: |
-          uv sync --group dev --no-install-workspace --locked
+          uv sync --default-index https://pypi.org/simple --group dev --no-install-workspace --locked
           if [ "${{ matrix.spark-version }}" = "4.0" ]; then
-            uv sync --package openlinktoken-pyspark --extra spark40 --no-default-groups --inexact --locked
+            uv sync --default-index https://pypi.org/simple --package openlinktoken-pyspark --extra spark40 --no-default-groups --inexact --locked
           elif [ "${{ matrix.spark-version }}" = "4.1" ]; then
-            uv sync --package openlinktoken-pyspark --extra spark41 --no-default-groups --inexact --locked
+            uv sync --default-index https://pypi.org/simple --package openlinktoken-pyspark --extra spark41 --no-default-groups --inexact --locked
           elif [ "${{ matrix.spark-version }}" = "3.4" ]; then
-            uv sync --package openlinktoken-pyspark --extra spark34 --no-default-groups --inexact --locked
+            uv sync --default-index https://pypi.org/simple --package openlinktoken-pyspark --extra spark34 --no-default-groups --inexact --locked
           elif [ "${{ matrix.spark-version }}" = "3.5" ]; then
-            uv sync --package openlinktoken-pyspark --extra spark35 --no-default-groups --inexact --locked
+            uv sync --default-index https://pypi.org/simple --package openlinktoken-pyspark --extra spark35 --no-default-groups --inexact --locked
           else
             echo "Unsupported Spark version for PySpark bridge: '${{ matrix.spark-version }}'."
             echo "Please update .github/workflows/ci.yml to handle this Spark version."
@@ -756,12 +756,12 @@ jobs:
 
       - name: Sync Python workspace dependencies
         run: |
-          uv sync --no-dev --group tools --no-install-workspace --locked
-          uv sync --package openlinktoken-cli --no-default-groups --inexact --locked
+          uv sync --default-index https://pypi.org/simple --no-dev --group tools --no-install-workspace --locked
+          uv sync --default-index https://pypi.org/simple --package openlinktoken-cli --no-default-groups --inexact --locked
 
       - name: Install PySpark interoperability extra
         run: |
-          uv sync --package openlinktoken-pyspark --extra spark40 --no-default-groups --inexact --locked
+          uv sync --default-index https://pypi.org/simple --package openlinktoken-pyspark --extra spark40 --no-default-groups --inexact --locked
 
       - name: Run interoperability tests
         id: run-tests
