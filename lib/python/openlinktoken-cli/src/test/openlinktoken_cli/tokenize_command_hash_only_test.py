@@ -25,6 +25,7 @@ EXPECTED_METADATA_KEYS = {
     "TotalRowsWithInvalidAttributes",
     "InvalidAttributesByType",
     "BlankTokensByRule",
+    "PopulationDistribution",
 }
 
 # Token.BLANK sentinel written when a rule cannot produce a valid token

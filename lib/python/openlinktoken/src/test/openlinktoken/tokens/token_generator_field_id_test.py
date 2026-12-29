@@ -2,6 +2,8 @@
 
 """Integration tests for field-ID-based token generation API."""
 
+from unittest.mock import Mock
+
 from openlinktoken.attributes.attribute_expression import AttributeExpression
 from openlinktoken.attributes.field_registry import FieldRegistry
 from openlinktoken.attributes.general.string_attribute import StringAttribute
@@ -126,3 +128,29 @@ class TestTokenGeneratorFieldIdApi:
 
         assert result.tokens.get("T_MULTI") == Token.BLANK
         assert len(result.invalid_attributes) > 0
+
+    def test_shared_field_processed_once_per_row(self, monkeypatch):
+        """Rules reuse a field result, but the next row is processed independently."""
+        attribute = self.token_generator.field_registry.get_attribute("FirstName")
+        validate = Mock(wraps=attribute.validate)
+        normalize = Mock(wraps=attribute.normalize)
+        monkeypatch.setattr(attribute, "validate", validate)
+        monkeypatch.setattr(attribute, "normalize", normalize)
+        person = {
+            "MotherLastName": "Garcia",
+            "FatherLastName": "Lopez",
+            "FirstName": "Ana",
+            "LastName": "Smith",
+            "Sex": "F",
+        }
+
+        first = self.token_generator.get_all_tokens_via_field_id(person)
+        second = self.token_generator.get_all_tokens_via_field_id(dict(person, FirstName="Bea"))
+
+        assert validate.call_count == 2
+        # FirstName.validate itself normalizes once; that attribute-internal behavior is unchanged.
+        assert normalize.call_count == 4
+        assert first.tokens["T_MULTI"] == "GARCIA|LOPEZ|A"
+        assert first.tokens["T_LEGACY"] == "SMITH|A|FEMALE"
+        assert second.tokens["T_MULTI"] == "GARCIA|LOPEZ|B"
+        assert second.tokens["T_LEGACY"] == "SMITH|B|FEMALE"

@@ -197,6 +197,8 @@ Signature → SHA-256 → Lowercase hex
 During processing, Open Link Token tracks:
 
 - **Counts**: Total rows, invalid attributes per type, blank tokens per rule
+- **Population distribution** (standard tokenization only): aggregate age,
+  gender, and postal-geography counts for every input record
 - **System Info**: Platform, producer runtime version, and library version
 
 The CLI writes metadata for `package` and `tokenize` only. CSV and Parquet
@@ -261,6 +263,8 @@ Parquet format includes compression and is suitable for large datasets.
 **Contents:**
 
 - Processing statistics (record counts, invalid attributes, blank tokens)
+- Aggregate population distribution for standard tokenization
+  (`PopulationDistribution`)
 - System information (platform, Python version, and library version in the
   current Python CLI)
 - No secret hashes, timestamps, or input/output paths in current CLI metadata

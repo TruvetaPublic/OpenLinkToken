@@ -418,11 +418,10 @@ class TokenGenerator:
 
             attribute_value = person_attributes[resolved_field_id]
 
-            if not attribute.validate(attribute_value):
+            valid, attribute_value = result.validate_and_normalize(resolved_field_id, attribute, attribute_value)
+            if not valid:
                 result.invalid_attributes.add(attribute.get_name())
                 return None
-
-            attribute_value = attribute.normalize(attribute_value)
 
             try:
                 attribute_value = attribute_expression.get_effective_value(attribute_value)
