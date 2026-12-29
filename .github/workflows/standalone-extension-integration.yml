@@ -19,7 +19,7 @@ permissions:
 jobs:
   integration:
     # Pin workflow code and counterpart source together; update deliberately.
-    uses: TruvetaPublic/OpenLinkToken-Truveta-Extension/.github/workflows/standalone-integration.yml@267bd032113bdb71f859475e5dcb8a47487ee939
+    uses: TruvetaPublic/OpenLinkToken-Truveta-Extension/.github/workflows/standalone-integration.yml@5e82cffa4511744ba074160191253216539fe01f
     with:
       core_ref: ${{ inputs.core_ref || github.event.pull_request.head.sha || github.sha }}
       extension_ref: ${{ inputs.extension_ref || '267bd032113bdb71f859475e5dcb8a47487ee939' }}
