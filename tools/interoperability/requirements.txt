@@ -4,13 +4,13 @@ cffi==2.1.1 ; platform_python_implementation != 'PyPy'
     # via cryptography
 cryptography==51.0.1
     # via jwcrypto
-jwcrypto==1.6.3
+jwcrypto==1.6.4
     # via openlinktoken-interoperability-requirements
 pyarrow==25.0.1
     # via openlinktoken-interoperability-requirements
 pycparser==3.11 ; implementation_name != 'PyPy' and platform_python_implementation != 'PyPy'
     # via cffi
-pycryptodome==4.7.0
+pycryptodome==4.8.0
     # via openlinktoken-interoperability-requirements
 typing-extensions==4.16.0
     # via
