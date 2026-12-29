@@ -170,9 +170,9 @@ filelock==4.1.0 ; python_full_version < '3.11' \
     --hash=sha256:2ce9818e3e2d8f284c1a964414447ef148d42a5fd5e2a477a7118e574b293ec1 \
     --hash=sha256:ad7f724afef953e731b1cc39bcd3a09166d72ed7fcdf29e6e88b1c3235c6715d
     # via huggingface-hub
-filelock==4.6.2 ; python_full_version >= '3.11' \
-    --hash=sha256:0b1f2853ba8e2497316a5c8df19f02c2d658d3c4374a24206a5c8a0b071f874a \
-    --hash=sha256:115d34506566898db8d5ff1e2a09a7a5714442ba3e85c9865bd8fa77d7ce3a05
+filelock==4.7.0 ; python_full_version >= '3.11' \
+    --hash=sha256:4683ff145006a0a568ae9ebcacedab5b7c36974ff1852beb8d24eb543b68769b \
+    --hash=sha256:e8bd243a446fc6d5b72beaf66ea9c8fe861b9c9282cd22866c41e9899182c076
     # via huggingface-hub
 flatbuffers==26.12.11 \
     --hash=sha256:9b2ec241bf7e98b82efd06f422308af4a47e5dbe920997caa4debc7318d532ca \
@@ -211,17 +211,17 @@ httpcore2==2.14.0 ; python_full_version < '3.11' and sys_platform != 'emscripten
     --hash=sha256:4c4f64f4b544afeb778c42c0ffb5941b29e671157e90ed3f6dc787c4bca90cd1 \
     --hash=sha256:4f57a1a8249fe6af589d935cfd456f1d13bbdcb0f0fc72af9142368fc94811d7
     # via httpx2
-httpcore2==2.18.1 ; python_full_version >= '3.11' and sys_platform != 'emscripten' \
-    --hash=sha256:102fedc5041ea203b7776445c5a3a41566d8225b030a4bb33cd9c7486645cd5e \
-    --hash=sha256:7efa2a2bb6ee1c499859276252e65083b7ac434f9781a96c9a6d7178b9eec252
+httpcore2==2.18.4 ; python_full_version >= '3.11' and sys_platform != 'emscripten' \
+    --hash=sha256:e9f94085143ae194800c2bc0278a4be9e313cab3924ee456471f3fd05145cc4e \
+    --hash=sha256:f8f285fb4c43aa6225502cedc15e12f0f92f1e1db336299f0e2992df9a925458
     # via httpx2
 httpx2==2.14.0 ; python_full_version < '3.11' \
     --hash=sha256:47ad61a3c40282cd8d0dc96311531f00f5bfc71a066c6fe3b36d8f63fb9e4f6e \
     --hash=sha256:9d20c13a10bae1773a0be3b0f1e5beeb4bdd549bc3a2ba18efa32897c65403e4
     # via huggingface-hub
-httpx2==2.18.1 ; python_full_version >= '3.11' \
-    --hash=sha256:72412b3d2491b60287ed0d261b197e3b1b884212a2054925cc486a8f3d878372 \
-    --hash=sha256:f88c9d269efd0b6ee4a8e646a58d2729e91deca8573c99b735de5c9623cb58d6
+httpx2==2.18.4 ; python_full_version >= '3.11' \
+    --hash=sha256:4927c24567c854a0dc8b36fdfad0c112145d201b6471da55e033bb12a1a7f689 \
+    --hash=sha256:7004a5b106745b48a99065df79d62b7718a5ae8808e50ed2dfc11b0609972e19
     # via huggingface-hub
 httpx2-jsfetch==1.0 ; python_full_version >= '3.12' and sys_platform == 'emscripten' \
     --hash=sha256:70a0e3eabfef7cce5ad9c629f7d01ca05e418f586646f4ddf14782e4c1454c60 \
@@ -241,9 +241,9 @@ idna==3.22 \
     # via
     #   anyio
     #   httpx2
-jwcrypto==1.6.3 \
-    --hash=sha256:36c4e1a187a034b7f14172c88970d8c6e0cdbc411eef1adcd6bf289ec2ae7598 \
-    --hash=sha256:a1e7c6bfffc40c57e2994271834eed1ba87184b1c211a1c817a28ecc88b0f569
+jwcrypto==1.6.4 \
+    --hash=sha256:b5d6b9cd00b8642550d3e456120496ec39a9f687e4573be3b97f35683887f07d \
+    --hash=sha256:dfa8f1dba22455603b9edda1ef3c07e0a2ac7e2059b4b8ca05b1830a29b7eb9e
     # via openlinktoken
 mpmath==1.3.0 ; python_full_version < '3.11' \
     --hash=sha256:7a28eb2a9774d00c7bc92411c19a89209d5da7c4c9a9e227be8330a23a25b91f \
@@ -359,29 +359,42 @@ numpy==2.3.3 ; python_full_version >= '3.14' \
     #   onnxruntime-gpu
     #   openlinktoken-core-ai
 nvidia-cublas-cu12==12.9.3.13 ; platform_machine == 'x86_64' and sys_platform == 'linux' \
+    --hash=sha256:918a8781956115d34b1db49e0e7b7befba8d101661c4b560ed4d42e0e17bebc3 \
     --hash=sha256:d7d51055f161b317c7105ddaae90e71eda059026074ffef93cf7cde2886bfe72
     # via nvidia-cudnn-cu12
 nvidia-cuda-nvrtc-cu12==12.9.86 ; platform_machine == 'x86_64' and sys_platform == 'linux' \
-    --hash=sha256:210cf05005a447e29214e9ce50851e83fc5f4358df8b453155d5e1918094dcb4
+    --hash=sha256:096d4de6bda726415dfaf3198d4f5c522b8e70139c97feef5cd2ca6d4cd9cead \
+    --hash=sha256:210cf05005a447e29214e9ce50851e83fc5f4358df8b453155d5e1918094dcb4 \
+    --hash=sha256:72972ebdcf504d69462d3bcd67e7b81edd25d0fb85a2c46d3ea3517666636349
     # via
     #   nvidia-cublas-cu12
     #   onnxruntime-gpu
 nvidia-cuda-runtime-cu12==12.9.79 ; platform_machine == 'x86_64' and sys_platform == 'linux' \
-    --hash=sha256:25bba2dfb01d48a9b59ca474a1ac43c6ebf7011f1b0b8cc44f54eb6ac48a96c3
+    --hash=sha256:25bba2dfb01d48a9b59ca474a1ac43c6ebf7011f1b0b8cc44f54eb6ac48a96c3 \
+    --hash=sha256:83469a846206f2a733db0c42e223589ab62fd2fabac4432d2f8802de4bded0a4 \
+    --hash=sha256:8e018af8fa02363876860388bd10ccb89eb9ab8fb0aa749aaf58430a9f7c4891
     # via onnxruntime-gpu
 nvidia-cudnn-cu12==9.29.0.40 ; platform_machine == 'x86_64' and sys_platform == 'linux' \
+    --hash=sha256:39ebddf6846e0a7db26fc22ce19388dfd668985ebe1f416c385f6fa1bbdf1bc7 \
+    --hash=sha256:69e3b98a4307d9981cdb9503e252a9c7d1d760ded838b5728db98b714ba97088 \
     --hash=sha256:d9b9184290e7f9997bcd7ccaef4e992f7f736e0717755bbd6002afac611e97aa
     # via onnxruntime-gpu
 nvidia-cufft-cu12==11.4.1.4 ; platform_machine == 'x86_64' and sys_platform == 'linux' \
+    --hash=sha256:1a28c9b12260a1aa7a8fd12f5ebd82d027963d635ba82ff39a1acfa7c4c0fbcf \
+    --hash=sha256:8e5bfaac795e93f80611f807d42844e8e27e340e0cde270dcb6c65386d795b80 \
     --hash=sha256:c67884f2a7d276b4b80eb56a79322a95df592ae5e765cf1243693365ccab4e28
     # via onnxruntime-gpu
 nvidia-curand-cu12==10.3.10.19 ; platform_machine == 'x86_64' and sys_platform == 'linux' \
-    --hash=sha256:49b274db4780d421bd2ccd362e1415c13887c53c214f0d4b761752b8f9f6aa1e
+    --hash=sha256:49b274db4780d421bd2ccd362e1415c13887c53c214f0d4b761752b8f9f6aa1e \
+    --hash=sha256:de663377feb1697e1d30ed587b07d5721fdd6d2015c738d7528a6002a6134d37 \
+    --hash=sha256:e8129e6ac40dc123bd948e33d3e11b4aa617d87a583fa2f21b3210e90c743cde
     # via onnxruntime-gpu
 nvidia-nvjitlink-cu12==12.9.86 ; platform_machine == 'x86_64' and sys_platform == 'linux' \
+    --hash=sha256:994a05ef08ef4b0b299829cde613a424382aff7efb08a7172c1fa616cc3af2ca \
+    --hash=sha256:cc6fcec260ca843c10e34c936921a1c426b351753587fdd638e8cff7b16bb9db \
     --hash=sha256:e3f1171dbdc83c5932a45f0f4c99180a70de9bd2718c1ab77d14104f6d7147f9
     # via nvidia-cufft-cu12
-onnxruntime==1.23.2 ; python_full_version < '3.11' and (platform_machine != 'x86_64' or sys_platform != 'linux') \
+onnxruntime==1.23.2 ; (python_full_version < '3.11' and platform_machine != 'x86_64') or (python_full_version < '3.11' and sys_platform != 'linux') \
     --hash=sha256:0be6a37a45e6719db5120e9986fcd30ea205ac8103fd1fb74b6c33348327a0cc \
     --hash=sha256:0f9b4ae77f8e3c9bee50c27bc1beede83f786fe1d52e99ac85aa8d65a01e9b77 \
     --hash=sha256:162f4ca894ec3de1a6fd53589e511e06ecdc3ff646849b62a9da7489dee9ce95 \
@@ -405,7 +418,7 @@ onnxruntime==1.23.2 ; python_full_version < '3.11' and (platform_machine != 'x86
     --hash=sha256:da44b99206e77734c5819aa2142c69e64f3b46edc3bd314f6a45a932defc0b3e \
     --hash=sha256:e2b9233c4947907fd1818d0e581c049c41ccc39b2856cc942ff6d26317cee145
     # via openlinktoken-core-ai
-onnxruntime==1.25.1 ; python_full_version >= '3.11' and (platform_machine != 'x86_64' or sys_platform != 'linux') \
+onnxruntime==1.25.1 ; (python_full_version >= '3.11' and platform_machine != 'x86_64') or (python_full_version >= '3.11' and sys_platform != 'linux') \
     --hash=sha256:03e800b3a4b48d9f3a2d23aacc4fa95486a3b406b14e51d1a9b8b6981d9adf9c \
     --hash=sha256:06280b06604660595037f783c6d24bc70cbe5c6093975f194cd1482e77d450de \
     --hash=sha256:08717d6eee2820807ba60b1b17032af207bd7aaca5b6c4abaee71f83feae877b \
@@ -432,17 +445,25 @@ onnxruntime==1.25.1 ; python_full_version >= '3.11' and (platform_machine != 'x8
     --hash=sha256:fd83ef5c10cfc051a1cb465db692d57b996a1bc75a2a97b161398e29cdbc47ff
     # via openlinktoken-core-ai
 onnxruntime-gpu==1.23.2 ; python_full_version < '3.11' and platform_machine == 'x86_64' and sys_platform == 'linux' \
+    --hash=sha256:054282614c2fc9a4a27d74242afbae706a410f1f63cc35bc72f99709029a5ba4 \
     --hash=sha256:18de50c6c8eea50acc405ea13d299aec593e46478d7a22cd32cdbbdf7c42899d \
     --hash=sha256:1e8f75af5da07329d0c3a5006087f4051d8abd133b4be7c9bae8cdab7bea4c26 \
     --hash=sha256:20959cd4ae358aab6579ab9123284a7b1498f7d51ec291d429a5edc26511306f \
     --hash=sha256:4f2d1f720685d729b5258ec1b36dee1de381b8898189908c98cbeecdb2f2b5c2 \
-    --hash=sha256:d76d1ac7a479ecc3ac54482eea4ba3b10d68e888a0f8b5f420f0bdf82c5eec59
+    --hash=sha256:7f1b3f49e5e126b99e23ec86b4203db41c2a911f6165f7624f2bc8267aaca767 \
+    --hash=sha256:d76d1ac7a479ecc3ac54482eea4ba3b10d68e888a0f8b5f420f0bdf82c5eec59 \
+    --hash=sha256:deba091e15357355aa836fd64c6c4ac97dd0c4609c38b08a69675073ea46b321 \
+    --hash=sha256:fe925a84b00e291e0ad3fac29bfd8f8e06112abc760cdc82cb711b4f3935bd95
     # via openlinktoken-core-ai
 onnxruntime-gpu==1.25.1 ; python_full_version >= '3.11' and platform_machine == 'x86_64' and sys_platform == 'linux' \
     --hash=sha256:098a0f1eb7b6b5e0ae1befcb996cddfd67cbe5a0aad2356da162cc3f8213e870 \
     --hash=sha256:264b65ed81c1a32c2e410423ef3e4ba3ebb603c099d5a374c8780fbeb3496239 \
+    --hash=sha256:4d69af9d1c4de4a48f3d2a7f5c0d8f25d73febd6f467b02f545c6912005b04e6 \
+    --hash=sha256:5c2d00d7b62c098e5d0c720ae9e81dcb3143a4285516a43e39c4997fa9fcc1f3 \
     --hash=sha256:7d9ba9bc88084a270134c49f20d9d546f372a95bc4bd1bedc22f581a19820a4f \
+    --hash=sha256:a03cc135ad38b249f5c343cc6f80333ba7571ced4c85c940ee282d5f931f207e \
     --hash=sha256:b67c4f61d2ff62683271a2e52ce37e94f1e26ead24492e62ed68fb28aa29882a \
+    --hash=sha256:d73660da130e03d6f5bfba2522af01491e26902643589fe466a10f6936dfc71a \
     --hash=sha256:dacff3a1e1590da3caa08f86e65ae12c589b4f0a11205047bad2203948111917 \
     --hash=sha256:fcdd93f7a74659e08137b5d9c705390e57b37ac86e6956ec0d7ccd81001afe0c
     # via openlinktoken-core-ai
@@ -453,15 +474,15 @@ packaging==26.3 \
     #   huggingface-hub
     #   onnxruntime
     #   onnxruntime-gpu
-protobuf==7.37.0 \
-    --hash=sha256:0d80590cc4d9a7b0ef96537fe9e4dcb5abc9219eea11c8f1db59156940a8ea68 \
-    --hash=sha256:34913c332e903b77d163aa93648243d050ad93687dae8fdd4ea88a0a88911e6f \
-    --hash=sha256:368db08a4a6eacc7e49aef867bda17fb7c41cf1e96acab55dd199647717a5a9c \
-    --hash=sha256:707d3e47a92fa0756dba406fef964afd19b43983dbeb95fda408c9915b78cd18 \
-    --hash=sha256:863bc93c80781ae600eddd3b64f8a92a483585920c46283011fc88c647f9bc63 \
-    --hash=sha256:b6d0f41c620fb91af78294a053783a49ae4c7a4a85d6aa64924cefe8af875441 \
-    --hash=sha256:b711b8fea9ed92527a2239b1fc22b6f70a05ef1d58ff602d4698e35f10b271c7 \
-    --hash=sha256:ede61b5c93df06bbb412067ea5b07cd150e1eddafe368a4434186947a4ae4522
+protobuf==7.37.1 \
+    --hash=sha256:31850dc4fd9169be656bcf8f02821cf58f952e50470e5d528490e07d0cdf6019 \
+    --hash=sha256:4bd055200f6efc2ce1a7bdfc73c9849092b2c12b3a3f6be4d39cc1d1c4a7331d \
+    --hash=sha256:95e9203bdda228df098d4edee78602d00d31939189cddebd488e2c3990834cc8 \
+    --hash=sha256:bd78ca54d30a0569dafd4230d20891906145c06a98343e83bf71b186fca81417 \
+    --hash=sha256:c494ba8431716cae99d878cf5c7bacb778e4037b0da3c9b060e93e799705801b \
+    --hash=sha256:df4e4918134e239a426cc4299403cb00c1ea09675929037f54b7505728307b9e \
+    --hash=sha256:e68478a816f168492354ee05fea56fd114ecf3d19014a9e8bd2afb15ecb82713 \
+    --hash=sha256:f2451de396a6af66a83f30ee5fdbbe45bd3d1e85f5c3b56b30715140560e5a5e
     # via
     #   onnxruntime
     #   onnxruntime-gpu
@@ -473,33 +494,33 @@ pycparser==3.12 ; python_full_version >= '3.11' and implementation_name != 'PyPy
     --hash=sha256:a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e \
     --hash=sha256:f03387877eab82ce01bbdfd0ba7252ee55a90b1c708d5129e2ce915475cf1db6
     # via cffi
-pycryptodome==4.7.0 \
-    --hash=sha256:0220f8cbcc895fd8770e9978eda591ed141c58badade4959467869695540e62a \
-    --hash=sha256:1cdde0815bc06108d7541dcafd24a47a728b5ad786709c75c2f3e875e0b9b24b \
-    --hash=sha256:261e16c685191ad4d1876a2c8218cac71df95d0619bb1945c697430d6e30f4c6 \
-    --hash=sha256:370919b3a7494d3a2d22950f94d6f67c87366b6e83a19782bf2d5a8f28de65f9 \
-    --hash=sha256:3a93e74b5d8e6abce67bfced9b6bd750966f37180941e2bfbaf0fb211064ab10 \
-    --hash=sha256:413e485289fa0b8d0675fc1a57c7d9ea6d8ef181ee53a664698fb675f4f9bcec \
-    --hash=sha256:54148a0ff83d0996fcff857f7889c8b33f7d702d96eab10ec2bc503875297f4b \
-    --hash=sha256:57a42a078e611101f60113f408340c863d1d379c0294977b823258a3ad37b8b4 \
-    --hash=sha256:64bca4827d2cd3aa068645da98195797283b0ff5a1a4171576539bb537ccda55 \
-    --hash=sha256:66edb8704c28fbe20ffb6c6d06356834d227692a9f7363050a1dedf71c572beb \
-    --hash=sha256:6e724e75e16c2cfbeec19bd065d0d9bdc8d7f25b14ed016b9e1abc988ed96d58 \
-    --hash=sha256:7b33f317e2b8677c87d80a0ed0c7a53e2941a4dc329610fb4288f9bbf3b99a9f \
-    --hash=sha256:80d809c66930792eab934dd302b30a2866803f159ae11323351e44205c958b95 \
-    --hash=sha256:8581c88b8c65cf4f3426b8f75bdbb2f33b9fc59eec55e10efb3ae97b58d00966 \
-    --hash=sha256:9a50b1caf3828eb6c37bd6b4cc2f8f7c907c0afd9e40bdf15d32f87f86fc57ac \
-    --hash=sha256:9e960f6194d0e70da95b55d2a7eb4d872f478ba20ebe1cd193ebb00dae374961 \
-    --hash=sha256:a56bf89bda2ec080d948cc4ea4f1f060b31f0276c4d21d7c6fe55f57129444e6 \
-    --hash=sha256:a5c06a3f5bc15b996a5f05745f2f396d8bccef14eb25172cfc91df776e6f16b9 \
-    --hash=sha256:a78ee75bde1b5e7e81cd1eb7125d85c739574ea3893b5e4a0be45e002186f855 \
-    --hash=sha256:b0b9e98ade6fb658e6081c45990522501af2b261a8682ac7204d51f7a4cbcaaf \
-    --hash=sha256:dbe44790ea13c3aa128ae095c6a878a7d3a32a2e55e9535f6b66785b269810d5 \
-    --hash=sha256:eeebfc9b0b2517999c7fcc9c86ebf7fedb89ead5b6be151f29e7feb92d1a385d
+pycryptodome==4.8.0 \
+    --hash=sha256:01a99d36af12e6c60770f106cb949ac43bb5fbee65ba2ca2f7d94604406d210a \
+    --hash=sha256:0fba27cb9190f280c0ed4678265d5a8142875f7b93dfcfa9b1e64d47f6556935 \
+    --hash=sha256:111a630841502d42665f31e3fd8d2bb1abb85092be1d438b3883793d89bd6d69 \
+    --hash=sha256:28c5850ce2c158153bf11422ceaaf677fbf16aade1dbb792b2326257a8e47021 \
+    --hash=sha256:37316a38f460ae946c626af35b80009fc4ade33fb0261b419ec337446d0b555d \
+    --hash=sha256:3faaca5d8e7db3512b7ff71a37cbd3d26c286ea912272efbdbfe842b5fdc2881 \
+    --hash=sha256:3fe2ca5057aca4133d073f89e550f96df9defbbc899fa439c13e6408b0acd226 \
+    --hash=sha256:476ff719c9857278594c7d9405d12561307f4c7ec440a6920676872fa6cf5595 \
+    --hash=sha256:5b3f2e89b0c2850ece98c8df35aac1b7b5fece17a48bf09b2cab04c64662c562 \
+    --hash=sha256:5e9e11bd78cd597c1b1c77097f5538c769de9fe3197619a83d089042359ba7d4 \
+    --hash=sha256:6f6b309e2e68927da12b589f077ee36cfb845ae4b364ea11d52882d65f9b9b82 \
+    --hash=sha256:72995d7b2969bbe15e15fcf261a4ad4c6993d2c46c5fbf639999698d20242643 \
+    --hash=sha256:a09d8577590679128612448497a5656c57cd5885c6084da46d65b186eb1a4f31 \
+    --hash=sha256:a3b0e81db8a4c955f5e0980c637f70cb11b54ea3b59d3082179da1c3d9012e36 \
+    --hash=sha256:c140c1a73ffe63eafef32085145346022208ebc247ad1baa0954a70ceac9c357 \
+    --hash=sha256:c8898b32d09d64b8101f02092f398e4754436a979c3d2a7897cfa8af2bccf008 \
+    --hash=sha256:d368119c7d9106cf32000177f5a7633f806f76489b84d3db43103488c0f10e8e \
+    --hash=sha256:d70ce02728ff4d165cd14e4726a18268fcbd1418773042deac81305d574708a7 \
+    --hash=sha256:d9d0a111908ab6339fe5bc684fa91e0fe0da0469692ccffa1d19e76da0858c32 \
+    --hash=sha256:eaebaae67f41dc7efa3a66c65c68eb7323a1ccb4f190db7b4e5f0d5ca6e8323f \
+    --hash=sha256:f08a541131775619519d7ba5f084e5dbc57d620f364224714c9387bd84f5ea93 \
+    --hash=sha256:f7352b76159fe7b10888150fb40fe5f60ded58b6507721936aa5ea7d35a13231
     # via openlinktoken
-pyreadline3==3.5.7 ; python_full_version < '3.11' and sys_platform == 'win32' \
-    --hash=sha256:1ec6ded82deaa0074edec2c33bf8f6a3c72eed0be450cb7046354c01a189bccb \
-    --hash=sha256:952b364997b4c127d867c3027a2c98130e3939c4b9ed9e2c640744d5f0427d7b
+pyreadline3==3.8.1 ; python_full_version < '3.11' and sys_platform == 'win32' \
+    --hash=sha256:8e4b947d5f86610bfaa3591201de65116a4576cdb6d7384f34bf004ab1994009 \
+    --hash=sha256:d7365dff83fb7155afd21cf296c9390a6bb62ae0c94b1f8ba7ce457d2b7a5a32
     # via humanfriendly
 pyyaml==6.0.3 \
     --hash=sha256:00c4bdeba853cc34e7dd471f16b4114f4162dc03e6b7afcc2128711f0eca823c \
