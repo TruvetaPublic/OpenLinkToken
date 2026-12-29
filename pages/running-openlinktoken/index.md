@@ -52,9 +52,10 @@ available. A valid record can therefore produce T1–T5 plus one `ML1` row. Use
 Generates encrypted tokens. Consumer commands resolve the hashing secret and transport key from an exchange config plus a matching private key.
 
 ```bash
+cd /path/to/OpenLinkToken
+uv sync --package openlinktoken-cli --no-dev
+source .venv/bin/activate
 cd lib/python/openlinktoken-cli
-source ../../.venv/bin/activate
-uv pip install -r requirements.txt -e . -e ../openlinktoken
 
 olt package \
   -i ../../../resources/sample.csv \
@@ -303,10 +304,9 @@ Ensure the Python root venv is active, then install:
 
 ```bash
 cd /path/to/OpenLinkToken
+uv sync --package openlinktoken-pyspark --extra spark40 --no-dev
 source .venv/bin/activate
 
-cd lib/python/openlinktoken-pyspark
-uv pip install -r requirements.txt -e .
 ```
 
 ### Basic Usage

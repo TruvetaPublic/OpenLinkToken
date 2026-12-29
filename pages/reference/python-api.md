@@ -258,12 +258,10 @@ except ValueError as e:
 ## Installation
 
 ```bash
-# From repository
-cd lib/python/openlinktoken
-uv pip install -e .
-
-# Development dependencies
-uv pip install -r dev-requirements.txt
+# From repository root
+cd /path/to/OpenLinkToken
+uv sync --group dev --no-install-workspace
+uv sync --package openlinktoken --no-default-groups --inexact
 ```
 
 ## Next Steps

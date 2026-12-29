@@ -11,10 +11,8 @@ command structure and behavior.
 **Python:**
 
 ```bash
-cd lib/python/openlinktoken
-uv pip install -r requirements.txt
-cd ../openlinktoken-cli
-uv pip install -r requirements.txt
+cd <repo-root>
+uv sync --package openlinktoken-cli --no-dev
 ```
 
 ### Running the Tests

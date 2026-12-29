@@ -119,13 +119,16 @@ step_activate_venv() {
   source "$VENV_DIR/bin/activate"
 }
 
+# Sync the workspace and Spark 4.0 extra from REPO_ROOT; accepts no arguments and returns the last sync status.
+sync_python_environment() {
+  cd "$REPO_ROOT"
+  uv sync --default-index https://pypi.org/simple --all-packages --dev --locked
+  uv sync --default-index https://pypi.org/simple --package openlinktoken-pyspark --extra spark40 --no-default-groups --inexact --locked
+}
+
 step_install_packages() {
   echo "→ Installing all workspace packages and dependencies"
-  cd "$REPO_ROOT"
-  uv sync --all-packages --dev
-
-  echo "→ Installing default PySpark bridge runtime (Spark 4.0)"
-  uv pip install -e "lib/python/openlinktoken-pyspark[spark40]"
+  sync_python_environment
 }
 
 step_activate_shell_init() {
@@ -142,16 +145,13 @@ step_activate_shell_init() {
 # ============================================================================
 
 step_install_prek() {
-  skip_if_complete "prek-installed" "prek installation" && return 0
-
-  echo "→ Installing prek (this may take a few minutes)"
-  "$VENV_DIR/bin/pip" install prek
+  skip_if_complete "prek-hooks-installed" "prek hooks installation" && return 0
 
   echo "→ Installing prek hooks and environments (long-running operation)"
   "$VENV_DIR/bin/prek" install --install-hooks || \
     echo "⚠ Warning: Could not install prek hooks (this is normal if git is not initialized)"
 
-  mark_complete "prek-installed"
+  mark_complete "prek-hooks-installed"
 }
 
 # ============================================================================
@@ -204,8 +204,7 @@ step_setup_apm() {
 
 step_refresh_packages() {
   echo "→ Refreshing workspace packages"
-  cd "$REPO_ROOT"
-  uv sync --all-packages --dev
+  sync_python_environment
   echo "✓ Workspace packages refreshed"
 }
 

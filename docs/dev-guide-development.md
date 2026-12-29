@@ -182,16 +182,10 @@ uv venv .venv
 source .venv/bin/activate
 ```
 
-Install dependencies:
+Install all Python workspace packages and development dependencies from the repository root:
 
 ```shell
-# Core library
-cd lib/python/openlinktoken
-uv pip install -r requirements.txt -r dev-requirements.txt
-
-# For CLI support, also install openlinktoken-cli
-cd ../openlinktoken-cli
-uv pip install -r requirements.txt -r dev-requirements.txt
+uv sync --default-index https://pypi.org/simple --all-packages --dev
 ```
 
 Editable install for local development:
@@ -214,7 +208,7 @@ artifacts with Python 3.11.
 From the repository root, install all workspace packages and build dependencies:
 
 ```shell
-uv sync --all-packages
+uv sync --default-index https://pypi.org/simple --all-packages
 ```
 
 Build the native executable:
@@ -348,8 +342,8 @@ Prerequisites:
 Install (from repo root):
 
 ```shell
-uv pip install -r lib/python/openlinktoken-pyspark/requirements.txt -r lib/python/openlinktoken-pyspark/dev-requirements.txt
-uv pip install -e lib/python/openlinktoken -e lib/python/openlinktoken-pyspark
+uv sync --default-index https://pypi.org/simple --group dev --no-install-workspace
+uv sync --default-index https://pypi.org/simple --package openlinktoken-pyspark --extra spark40 --no-default-groups --inexact
 ```
 
 Basic Usage:
@@ -499,6 +493,8 @@ result_df = (
 **Verification:**
 
 ```bash
+uv sync --default-index https://pypi.org/simple --package openlinktoken-pyspark --extra spark40 --no-default-groups --inexact
+
 # Run tests with coverage
 cd lib/python/openlinktoken && pytest --cov=openlinktoken --cov-report=term
 

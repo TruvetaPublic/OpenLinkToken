@@ -26,5 +26,4 @@ Dockerfile @TruvetaPublic/OpenLinkToken-Maintainers
 # Build and configuration files
 pom.xml @TruvetaPublic/OpenLinkToken-Maintainers
 /lib/java/openlinktoken/pom.xml @TruvetaPublic/OpenLinkToken-Maintainers
-/lib/python/**/requirements*.txt @TruvetaPublic/OpenLinkToken-Maintainers
 /lib/python/**/setup.py @TruvetaPublic/OpenLinkToken-Maintainers

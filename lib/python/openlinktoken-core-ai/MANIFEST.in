@@ -1,6 +1,3 @@
-# Include files required when rebuilding wheels from the source distribution.
-include requirements.txt
-
 # Include all Python source files.
 recursive-include src *.py
 

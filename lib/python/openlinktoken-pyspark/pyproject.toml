@@ -9,7 +9,7 @@ dynamic = [
   "urls",
 ]
 dependencies = [
-  "openlinktoken==2.2.1",
+  "openlinktoken==2.3.0",
   "pycryptodome==4.7.0",
   "jwcrypto==1.6.3",
 ]

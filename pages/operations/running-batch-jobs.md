@@ -57,14 +57,14 @@ olt <subcommand> [OPTIONS]
 ### CLI Example
 
 ```bash
-cd lib/python/openlinktoken-cli
-source ../../.venv/bin/activate
-uv pip install -r requirements.txt -e . -e ../openlinktoken
+cd /path/to/OpenLinkToken
+uv sync --package openlinktoken-cli --no-dev
+source .venv/bin/activate
 
 olt package \
-  -i ../../../resources/sample.csv \
-  -o ../../../resources/output.csv \
-  --exchange-config ../../../resources/batch.exchange.json
+  -i ./resources/sample.csv \
+  -o ./resources/output.csv \
+  --exchange-config ./resources/batch.exchange.json
 ```
 
 ### ZIP Output
@@ -75,9 +75,9 @@ Pass a `.zip` path to `-o` to bundle the output tokens file, metadata JSON (for 
 
 ```bash
 olt package \
-  -i ../../../resources/sample.csv \
-  -o ../../../resources/output.zip \
-  --exchange-config ../../../resources/batch.exchange.json
+  -i ./resources/sample.csv \
+  -o ./resources/output.zip \
+  --exchange-config ./resources/batch.exchange.json
 ```
 
 The resulting archive contains three files:
@@ -92,9 +92,9 @@ The resulting archive contains three files:
 
 ```bash
 olt encrypt \
-  -i ../../../resources/hashed.csv \
-  -o ../../../resources/output.zip \
-  --exchange-config ../../../resources/batch.exchange.json
+  -i ./resources/hashed.csv \
+  -o ./resources/output.zip \
+  --exchange-config ./resources/batch.exchange.json
 ```
 
 The resulting archive contains two files:

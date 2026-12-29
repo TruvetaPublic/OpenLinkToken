@@ -21,6 +21,7 @@ repos:
       - id: check-merge-conflict
       - id: check-added-large-files
         args: [--maxkb=1000]
+        exclude: ^uv\.lock$
 
   - repo: https://github.com/mattwise-42/pre-commit-hooks
     rev: v0.1.1

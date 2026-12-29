@@ -40,13 +40,7 @@ mvn clean install
 uv venv .venv
 source .venv/bin/activate
 
-# Core library
-cd lib/python/openlinktoken
-uv pip install -r requirements.txt -e .
-
-# CLI
-cd ../openlinktoken-cli
-uv pip install -r requirements.txt -e .
+uv sync --package openlinktoken-cli --no-dev
 ```
 
 #### PySpark Bridge
@@ -54,8 +48,7 @@ uv pip install -r requirements.txt -e .
 ```bash
 # From repo root
 source .venv/bin/activate
-cd lib/python/openlinktoken-pyspark
-uv pip install -r requirements.txt -e .
+uv sync --package openlinktoken-pyspark --extra spark40 --no-dev
 ```
 
 ### Branch Workflow (Gitflow)
