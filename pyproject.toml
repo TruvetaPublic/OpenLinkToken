@@ -33,7 +33,7 @@ dev = [
    "jupyter==1.1.1",
    "notebook==7.6.6",
    "ipykernel==7.3.0",
-   "prek==0.6.1",
+   "prek==0.6.2",
    "autoflake==2.4.0",
    "pyinstaller==6.22.3",
 ]
